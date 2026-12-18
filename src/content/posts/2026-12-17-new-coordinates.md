@@ -6,7 +6,7 @@ description: A relaunch, and what this space is for.
 
 This site has been a stub for a while. It's a stub no longer.
 
-The idea is simple: a quiet place for the things that don't fit anywhere else &mdash; notes from the intersection of radiology, informatics, and software. Some of it will be technical: PACS internals, structured reporting, local-first AI tooling. Some of it will just be observations from keeping a large imaging enterprise running.
+The idea is simple: a quiet place for the things that don't fit anywhere else &mdash; notes on radiology, informatics, and the software I build for both. Some of it will be technical: PACS internals, structured reporting, local-first AI tooling. Some of it will just be observations from keeping a large imaging enterprise running.
 
 What you'll find here:
 
