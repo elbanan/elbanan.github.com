@@ -3,41 +3,11 @@ description: "Radiology, imaging informatics, and the software written in betwee
 url: "https://elbanan.github.io"
 github: "https://github.com/elbanan"
 
-# Public repos only -- per Mo: nothing private, old ones included.
+# Only repos Mo CREATED (not forks), public -- per Mo 2026-12-17.
 projects:
+  - name: radtorch
+    url: https://github.com/radtorch/radtorch
+    desc: RADTorch, the radiology machine learning toolkit. On PyPI, with full docs.
   - name: siwa
     url: https://github.com/elbanan/siwa
     desc: Local-first workspace for data curation and model evaluation. No cloud required.
-  - name: NFSU2Recomp
-    url: https://github.com/elbanan/NFSU2Recomp
-    desc: Need for Speed Underground 2, rebuilt to run natively on Apple Silicon.
-  - name: dictation_support
-    url: https://github.com/elbanan/dictation_support
-    desc: SDK glue that lets a web page talk to dictation hardware. Aimed at reporting.
-  - name: AI-Deep-Learning-Lab-2025
-    url: https://github.com/elbanan/AI-Deep-Learning-Lab-2025
-    desc: RSNA AI Deep Learning Lab, 2025 edition.
-  - name: AI-Deep-Learning-Lab-2024
-    url: https://github.com/elbanan/AI-Deep-Learning-Lab-2024
-    desc: RSNA AI Deep Learning Lab, 2024 -- data, notebooks, and articles.
-  - name: mritopng
-    url: https://github.com/elbanan/mritopng
-    desc: Batch-converts DICOM studies to PNG. Old, still does the job.
-  - name: confusion_matrix
-    url: https://github.com/elbanan/confusion_matrix
-    desc: A much nicer confusion matrix for scikit-learn.
-  - name: ScoreCAM
-    url: https://github.com/elbanan/ScoreCAM
-    desc: Score-CAM, reimplemented in PyTorch.
-  - name: text-summarization-tensorflow
-    url: https://github.com/elbanan/text-summarization-tensorflow
-    desc: Seq2seq summarization in TensorFlow, from the seq2seq era.
-  - name: gans
-    url: https://github.com/elbanan/gans
-    desc: GANs in PyTorch and TensorFlow, 2018 vintage.
-  - name: fast-style-transfer
-    url: https://github.com/elbanan/fast-style-transfer
-    desc: Fast style transfer in TensorFlow.
-  - name: Dog-Cat-Classifier
-    url: https://github.com/elbanan/Dog-Cat-Classifier
-    desc: The classic cats-vs-dogs classifier. Where the rabbit hole started.
