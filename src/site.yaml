@@ -1,0 +1,24 @@
+site_title: "Mohamed Elbanan, MD"
+description: "Radiology informatics, imaging AI, and the tooling in between. Notes and projects by Mohamed Elbanan."
+url: "https://elbanan.github.io"
+github: "https://github.com/elbanan"
+
+projects:
+  - name: FOUNDRY
+    url: https://github.com/elbanan/FOUNDRY
+    desc: Open-source, on-premises radiology reporting.
+  - name: Impression Assistant
+    url: https://github.com/elbanan/impression_assistant
+    desc: Always-on-top widget that drafts report impressions with a local LLM.
+  - name: Atlas
+    url: https://github.com/elbanan/atlas
+    desc: Local-first personal assistant on OpenAI-compatible llama.cpp servers.
+  - name: siwa
+    url: https://github.com/elbanan/siwa
+    desc: Local-first workspace for data curation and model evaluation.
+  - name: raddigest
+    url: https://github.com/elbanan/raddigest
+    desc: Radiology digest, served as a web app.
+  - name: Imaging Informatics &amp; ML
+    url: https://github.com/elbanan/Imaging-Informatics-and-Machine-Learning
+    desc: Experiments and notes on imaging informatics and machine learning.

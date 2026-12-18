@@ -1,13 +1,66 @@
----
-layout: default
-title: Home
----
-<h1 class="section-title">Posts</h1>
-<ul class="post-list">
-  {% for post in site.posts %}
-  <li class="post-list-item">
-    <span class="post-list-date">{{ post.date | date: '%b %-d, %Y' }}</span>
-    <a class="post-link" href="{{ post.url | relative_url }}">{{ post.title }}</a>
-  </li>
-  {% endfor %}
-</ul>
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Mohamed Elbanan, MD</title>
+<meta name="description" content="Radiology informatics, imaging AI, and the tooling in between. Notes and projects by Mohamed Elbanan.">
+<link rel="stylesheet" href="/assets/style.css">
+<link rel="alternate" type="application/atom+xml" href="/atom.xml" title="Mohamed Elbanan, MD">
+<link rel="icon" href="/favicon.svg" type="image/svg+xml">
+<meta property="og:title" content="Mohamed Elbanan, MD">
+<meta property="og:description" content="Radiology informatics, imaging AI, and the tooling in between. Notes and projects by Mohamed Elbanan.">
+<meta property="og:type" content="website">
+</head>
+<body>
+<div class="glow" aria-hidden="true"></div>
+<header class="site-head">
+  <nav class="nav">
+    <a class="brand" href="/">mo<span class="brand-dot">.</span>md</a>
+    <div class="nav-links">
+      <a href="/">home</a>
+      <a href="/blog/">writing</a>
+      <a href="/#projects">projects</a>
+      <a href="/about/">about</a>
+      <a href="/atom.xml" class="rss">rss</a>
+    </div>
+  </nav>
+</header>
+<main class="wrap">
+<div class="hero">
+  <p class="eyebrow">Mohamed Elbanan, MD</p>
+  <h1>Radiology, informatics,<br>&amp; the tools in&nbsp;between.</h1>
+  <p class="lede">Assistant Professor of Radiology &amp; Vice Chair of Radiology Informatics at the University of Missouri. I build software where clinical imaging meets machine learning &mdash; and write about what breaks along the way.</p>
+  <div class="hero-links">
+    <a href="https://github.com/elbanan">github/elbanan</a>
+    <a href="/blog/">read the blog</a>
+    <a href="/about/">about me</a>
+  </div>
+</div>
+
+<section class="section" id="writing">
+  <div class="section-head"><h2>Recent writing</h2><a class="more" href="/blog/">all posts &rarr;</a></div>
+  <ul class="postlist">
+<li><a href="/posts/new-coordinates/"><span class="pl-title">New coordinates</span><span class="pl-date">Dec 17, 2026</span></a></li>
+  </ul>
+</section>
+
+<section class="section" id="projects">
+  <div class="section-head"><h2>Projects</h2><a class="more" href="https://github.com/elbanan?tab=repositories">github &rarr;</a></div>
+  <div class="grid">
+<a class="card" href="https://github.com/elbanan/FOUNDRY"><h3>FOUNDRY <span class="arr">&nearr;</span></h3><p>Open-source, on-premises radiology reporting.</p></a>
+<a class="card" href="https://github.com/elbanan/impression_assistant"><h3>Impression Assistant <span class="arr">&nearr;</span></h3><p>Always-on-top widget that drafts report impressions with a local LLM.</p></a>
+<a class="card" href="https://github.com/elbanan/atlas"><h3>Atlas <span class="arr">&nearr;</span></h3><p>Local-first personal assistant on OpenAI-compatible llama.cpp servers.</p></a>
+<a class="card" href="https://github.com/elbanan/siwa"><h3>siwa <span class="arr">&nearr;</span></h3><p>Local-first workspace for data curation and model evaluation.</p></a>
+<a class="card" href="https://github.com/elbanan/raddigest"><h3>raddigest <span class="arr">&nearr;</span></h3><p>Radiology digest, served as a web app.</p></a>
+<a class="card" href="https://github.com/elbanan/Imaging-Informatics-and-Machine-Learning"><h3>Imaging Informatics &amp; ML <span class="arr">&nearr;</span></h3><p>Experiments and notes on imaging informatics and machine learning.</p></a>
+  </div>
+</section>
+
+</main>
+<footer class="site-foot">
+  <span>&copy; 2026 Mohamed Elbanan</span>
+  <span class="foot-dim">hand-built &middot; no trackers &middot; dark, always</span>
+</footer>
+</body>
+</html>
