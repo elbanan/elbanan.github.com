@@ -4,6 +4,7 @@
 Reads src/ (templates, content, site.yaml) and emits plain HTML to the repo
 root, ready for GitHub Pages. Zero deps beyond markdown + pyyaml.
 """
+import hashlib
 import html
 import shutil
 import string
@@ -16,6 +17,7 @@ import yaml
 ROOT = Path(__file__).resolve().parent.parent
 SRC = ROOT / "src"
 OUT = ROOT
+STYLE_REVISION = hashlib.sha256((SRC / "style.css").read_bytes()).hexdigest()[:12]
 
 MD = markdown.Markdown(
     extensions=["fenced_code", "tables", "sane_lists", "smarty"],
@@ -27,13 +29,14 @@ def tpl(name: str) -> string.Template:
     return string.Template((SRC / "templates" / name).read_text())
 
 
-def page(title: str, description: str, content: str, root: str = "") -> str:
+def page(title: str, description: str, content: str, root: str = "", *, writing: bool = False) -> str:
     return tpl("base.html").safe_substitute(
         title=title,
         description=description,
         content=content,
         root=root,
         site_title=SITE["site_title"],
+        style_query=f"?v={STYLE_REVISION}" if writing else "",
     )
 
 
@@ -79,30 +82,39 @@ for post in posts:
     d.mkdir(parents=True, exist_ok=True)
     body = tpl("post.html").safe_substitute(
         post_title=html.escape(post["title"]),
-        date=post["date_human"], minutes=post["minutes"], content=post["html"], root=""
+        date=post["date_human"], iso_date=post["date"], minutes=post["minutes"],
+        author=html.escape(SITE["site_title"]), content=post["html"], root="",
     )
     full_title = f"{post['title']} — {SITE['site_title']}"
     desc = post["description"] or SITE["description"]
-    (d / "index.html").write_text(page(full_title, desc, body))
+    (d / "index.html").write_text(page(full_title, desc, body, writing=True))
 
 # ---- blog index ------------------------------------------------------------
 by_year: dict[str, list] = {}
 for p in posts:
     by_year.setdefault(p["date"][:4], []).append(p)
 
-blog_items = []
+blog_sections = []
 for year in sorted(by_year, reverse=True):
-    blog_items.append(f'<div class="year">{year}</div>')
+    items = []
     for p in by_year[year]:
-        blog_items.append(
-            f'<li><a href="/posts/{p["slug"]}/">'
-            f'<span class="pl-title">{html.escape(p["title"])}</span>'
-            f'<span class="pl-date">{p["date_human"]}</span></a></li>'
+        excerpt = f'<p>{html.escape(p["description"])}</p>' if p["description"] else ""
+        items.append(
+            f'<li><a class="writing-entry" href="/posts/{html.escape(p["slug"])}/">'
+            f'<div><h3>{html.escape(p["title"])}</h3>{excerpt}</div>'
+            f'<span class="writing-meta"><time datetime="{p["date"]}">{p["date_human"]}</time>'
+            f'<span aria-hidden="true">↗</span></span></a></li>'
         )
-blog_body = f'<ul class="postlist">{"".join(blog_items)}</ul>'
+    blog_sections.append(
+        f'<section class="writing-year" aria-labelledby="writing-{year}">'
+        f'<h2 id="writing-{year}">{year}</h2><ol>{"".join(items)}</ol></section>'
+    )
+blog_body = tpl("blog.html").substitute(
+    author=html.escape(SITE["site_title"]), archive="\n".join(blog_sections),
+)
 (ROOT / "blog").mkdir(exist_ok=True)
 (ROOT / "blog" / "index.html").write_text(
-    page("Writing — " + SITE["site_title"], "Posts by " + SITE["site_title"], blog_body)
+    page("Writing — " + SITE["site_title"], "Posts by " + SITE["site_title"], blog_body, writing=True)
 )
 
 # ---- home ------------------------------------------------------------------
