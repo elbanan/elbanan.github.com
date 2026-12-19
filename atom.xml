@@ -2,16 +2,9 @@
 <feed xmlns="http://www.w3.org/2005/Atom">
   <title>Mohamed Elbanan, MD, CIIP</title>
   <link href="https://elbanan.github.io"/>
-  <updated>2026-12-19T04:31:07Z</updated>
+  <updated>2026-12-19T04:31:09Z</updated>
   <id>https://elbanan.github.io/</id>
   <entry>
-  <title>Publish bridge smoke test</title>
-  <link href="https://elbanan.github.io/posts/publish-bridge-smoke-test/"/>
-  <id>https://elbanan.github.io/posts/publish-bridge-smoke-test/</id>
-  <updated>2026-12-18T12:00:00Z</updated>
-  <summary>Temporary post to verify the Artemis - GitHub Pages publish bridge.</summary>
-</entry>
-<entry>
   <title>New coordinates</title>
   <link href="https://elbanan.github.io/posts/new-coordinates/"/>
   <id>https://elbanan.github.io/posts/new-coordinates/</id>
