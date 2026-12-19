@@ -29,14 +29,14 @@ def tpl(name: str) -> string.Template:
     return string.Template((SRC / "templates" / name).read_text())
 
 
-def page(title: str, description: str, content: str, root: str = "", *, writing: bool = False) -> str:
+def page(title: str, description: str, content: str, root: str = "") -> str:
     return tpl("base.html").safe_substitute(
         title=title,
         description=description,
         content=content,
         root=root,
         site_title=SITE["site_title"],
-        style_query=f"?v={STYLE_REVISION}" if writing else "",
+        style_query=f"?v={STYLE_REVISION}",
     )
 
 
@@ -87,7 +87,7 @@ for post in posts:
     )
     full_title = f"{post['title']} — {SITE['site_title']}"
     desc = post["description"] or SITE["description"]
-    (d / "index.html").write_text(page(full_title, desc, body, writing=True))
+    (d / "index.html").write_text(page(full_title, desc, body))
 
 # ---- blog index ------------------------------------------------------------
 by_year: dict[str, list] = {}
@@ -114,7 +114,7 @@ blog_body = tpl("blog.html").substitute(
 )
 (ROOT / "blog").mkdir(exist_ok=True)
 (ROOT / "blog" / "index.html").write_text(
-    page("Writing — " + SITE["site_title"], "Posts by " + SITE["site_title"], blog_body, writing=True)
+    page("Writing — " + SITE["site_title"], "Posts by " + SITE["site_title"], blog_body)
 )
 
 # ---- home ------------------------------------------------------------------
@@ -126,16 +126,8 @@ for p in posts[:5]:
         f'<span class="pl-date">{p["date_human"]}</span></a></li>'
     )
 
-cards = []
-for pr in SITE["projects"]:
-    cards.append(
-        f'<a class="card" href="{pr["url"]}">'
-        f'<h3>{pr["name"]} <span class="arr">&nearr;</span></h3>'
-        f"<p>{pr['desc']}</p></a>"
-    )
-
 home_body = tpl("home.html").safe_substitute(
-    posts_home="\n".join(home_rows), projects_home="\n".join(cards), root=""
+    posts_home="\n".join(home_rows), root=""
 )
 (ROOT / "index.html").write_text(
     page(SITE["site_title"], SITE["description"], home_body)
@@ -174,6 +166,7 @@ atom = f"""<?xml version="1.0" encoding="utf-8"?>
 # ---- static assets ---------------------------------------------------------
 (ROOT / "assets").mkdir(exist_ok=True)
 shutil.copy(SRC / "style.css", ROOT / "assets" / "style.css")
+shutil.copy(SRC / "theme.js", ROOT / "assets" / "theme.js")
 (ROOT / "favicon.svg").write_text(
     '<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 32 32">'
     '<rect width="32" height="32" rx="7" fill="#0a0c10"/>'

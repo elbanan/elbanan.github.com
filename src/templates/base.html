@@ -5,6 +5,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>$title</title>
 <meta name="description" content="$description">
+<script src="$root/assets/theme.js"></script>
 <link rel="stylesheet" href="$root/assets/style.css$style_query">
 <link rel="alternate" type="application/atom+xml" href="$root/atom.xml" title="$site_title">
 <link rel="icon" href="$root/favicon.svg" type="image/svg+xml">
@@ -13,16 +14,14 @@
 <meta property="og:type" content="website">
 </head>
 <body>
-<div class="glow" aria-hidden="true"></div>
 <header class="site-head">
-  <nav class="nav">
-    <a class="brand" href="$root/">mo<span class="brand-dot">.</span>md</a>
+  <nav class="nav" aria-label="Main navigation">
+    <a class="brand" href="$root/" aria-label="mo.md home">mo<span class="brand-dot">.</span>md</a>
     <div class="nav-links">
-      <a href="$root/">home</a>
-      <a href="$root/blog/">writing</a>
-      <a href="$root/#projects">projects</a>
-      <a href="$root/about/">about</a>
-      <a href="$root/atom.xml" class="rss">rss</a>
+      <a href="$root/blog/">Writing</a>
+      <a href="$root/about/">About</a>
+      <a href="$root/atom.xml">RSS</a>
+      <button type="button" class="theme-toggle" data-theme-toggle hidden></button>
     </div>
   </nav>
 </header>
@@ -31,7 +30,6 @@ $content
 </main>
 <footer class="site-foot">
   <span>&copy; 2026 Mohamed Elbanan</span>
-  <span class="foot-dim">hand-built &middot; no trackers &middot; dark, always</span>
 </footer>
 </body>
 </html>
