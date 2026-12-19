@@ -1,8 +1,19 @@
-<article class="prose">
-<h1>$post_title</h1>
-<div class="post-meta">$date &middot; $minutes min read</div>
-$content
+<article class="writing-post prose">
+  <header class="writing-post-head">
+    <a class="writing-back" href="$root/blog/">&larr; All writing</a>
+    <h1>$post_title</h1>
+    <div class="writing-post-details">
+      <a class="writing-author" href="$root/about/">
+        <img src="$root/assets/img/me.jpg" width="36" height="36" alt="">$author
+      </a>
+      <span class="writing-meta"><time datetime="$iso_date">$date</time> &middot; $minutes min read</span>
+    </div>
+  </header>
+  <div class="writing-body">
+    $content
+  </div>
+  <footer class="writing-post-foot">
+    <a class="writing-back" href="$root/blog/">&larr; All writing</a>
+    <a class="writing-back" href="$root/atom.xml">Follow by RSS</a>
+  </footer>
 </article>
-<div class="post-nav">
-  <a href="$root/blog/">&larr; all posts</a>
-</div>
