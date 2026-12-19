@@ -93,6 +93,7 @@ body {
 .prose h2 { font-size: 23px; margin: 38px 0 12px; }
 .prose h3 { font-size: 18.5px; margin: 30px 0 10px; }
 .prose p { margin-bottom: 18px; color: #cdd6e2; }
+.prose img { max-width: 100%; height: auto; }
 .prose a { color: var(--accent); text-decoration: none; }
 .prose a:hover { text-decoration: underline; }
 .prose ul, .prose ol { margin: 0 0 18px 22px; color: #cdd6e2; }
