@@ -2,16 +2,9 @@
 <feed xmlns="http://www.w3.org/2005/Atom">
   <title>Mohamed Elbanan, MD, CIIP</title>
   <link href="https://elbanan.github.io"/>
-  <updated>2026-12-19T04:52:48Z</updated>
+  <updated>2026-12-19T04:52:50Z</updated>
   <id>https://elbanan.github.io/</id>
   <entry>
-  <title>phase2-e2e</title>
-  <link href="https://elbanan.github.io/posts/phase2-e2e/"/>
-  <id>https://elbanan.github.io/posts/phase2-e2e/</id>
-  <updated>2026-12-18T12:00:00Z</updated>
-  <summary>hello !x(/assets/img/phase2-e2e/pixel.png)</summary>
-</entry>
-<entry>
   <title>New coordinates</title>
   <link href="https://elbanan.github.io/posts/new-coordinates/"/>
   <id>https://elbanan.github.io/posts/new-coordinates/</id>
