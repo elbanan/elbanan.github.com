@@ -2,9 +2,16 @@
 <feed xmlns="http://www.w3.org/2005/Atom">
   <title>Mohamed Elbanan, MD, CIIP</title>
   <link href="https://elbanan.github.io"/>
-  <updated>2026-12-19T05:43:54Z</updated>
+  <updated>2026-12-22T21:31:49Z</updated>
   <id>https://elbanan.github.io/</id>
   <entry>
+  <title>I Gave Four AI Agents Their Own Computers and the Same Task. Here&#x27;s What Happened.</title>
+  <link href="https://elbanan.github.io/posts/untitled-2/"/>
+  <id>https://elbanan.github.io/posts/untitled-2/</id>
+  <updated>2026-12-22T12:00:00Z</updated>
+  <summary>I&#x27;ve been working for some time on a personal AI project called Artemis.</summary>
+</entry>
+<entry>
   <title>How hard should my AI think?</title>
   <link href="https://elbanan.github.io/posts/untitled/"/>
   <id>https://elbanan.github.io/posts/untitled/</id>

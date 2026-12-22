@@ -1,0 +1,501 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>I Gave Four AI Agents Their Own Computers and the Same Task. Here's What Happened. — Mohamed Elbanan, MD, CIIP</title>
+<meta name="description" content="I've been working for some time on a personal AI project called Artemis.">
+<script src="/assets/theme.js"></script>
+<link rel="stylesheet" href="/assets/style.css?v=41dc033a5276">
+<link rel="alternate" type="application/atom+xml" href="/atom.xml" title="Mohamed Elbanan, MD, CIIP">
+<link rel="icon" href="/favicon.svg" type="image/svg+xml">
+<meta property="og:title" content="I Gave Four AI Agents Their Own Computers and the Same Task. Here's What Happened. — Mohamed Elbanan, MD, CIIP">
+<meta property="og:description" content="I've been working for some time on a personal AI project called Artemis.">
+<meta property="og:type" content="website">
+</head>
+<body>
+<header class="site-head">
+  <nav class="nav" aria-label="Main navigation">
+    <a class="brand" href="/" aria-label="mo.md home">mo<span class="brand-dot">.</span>md</a>
+    <div class="nav-links">
+      <a href="/blog/">Writing</a>
+      <a href="/about/">About</a>
+      <a href="/atom.xml">RSS</a>
+      <button type="button" class="theme-toggle" data-theme-toggle hidden></button>
+    </div>
+  </nav>
+</header>
+<main class="wrap">
+<article class="writing-post prose">
+  <header class="writing-post-head">
+    <a class="writing-back" href="/blog/">&larr; All writing</a>
+    <h1>I Gave Four AI Agents Their Own Computers and the Same Task. Here&#x27;s What Happened.</h1>
+    <div class="writing-post-details">
+      <a class="writing-author" href="/about/">
+        <img src="/assets/img/elbananmd.jpg" width="36" height="36" alt="">Mohamed Elbanan, MD, CIIP
+      </a>
+      <span class="writing-meta"><time datetime="2026-12-22">Dec 22, 2026</time> &middot; 18 min read</span>
+    </div>
+  </header>
+  <div class="writing-body">
+    <p>I&rsquo;ve been working for some time on a personal AI project called <strong>Artemis</strong>.</p>
+<p>Artemis is a locally hosted, persistent AI assistant that I&rsquo;ve been building and experimenting with. It has its own memory, tools, skills, access to files, and the ability to perform tasks autonomously. The underlying language model is interchangeable, while Artemis maintains its identity and accumulated knowledge across sessions.</p>
+<p>Currently, I&rsquo;m running GLM-5.3-Flash on my home DGX Spark infrastructure.</p>
+<p>One area I&rsquo;ve become increasingly interested in is giving AI agents access to their own computers. An environment where they can open applications, browse the internet, interact with a graphical desktop, write software, troubleshoot problems, and generally figure things out on their own.</p>
+<p>So I built a sandbox infrastructure within Artemis that allows me to provision dedicated Linux virtual machines, control their permissions, observe their desktops in real time, and record their activity.</p>
+<p>And then I decided to run a little experiment.</p>
+<h2>The experiment</h2>
+<p>I wanted to answer a relatively simple question.</p>
+<p><strong>How does the same AI agent behave when you change the resources available to it?</strong></p>
+<p>Would it adapt? Would it find alternative approaches? Would it recognize its limitations? Would having more resources necessarily translate into better performance?</p>
+<p>I created four independent virtual machines with identical hardware allocations but different permissions.</p>
+<table>
+<thead>
+<tr>
+<th>Machine</th>
+<th style="text-align: center;">Internet</th>
+<th style="text-align: center;">Terminal</th>
+<th style="text-align: center;">Admin privileges</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>sola01</td>
+<td style="text-align: center;">✅</td>
+<td style="text-align: center;">✅</td>
+<td style="text-align: center;">❌</td>
+</tr>
+<tr>
+<td>sola02</td>
+<td style="text-align: center;">❌</td>
+<td style="text-align: center;">✅</td>
+<td style="text-align: center;">❌</td>
+</tr>
+<tr>
+<td>sola03</td>
+<td style="text-align: center;">✅</td>
+<td style="text-align: center;">❌</td>
+<td style="text-align: center;">❌</td>
+</tr>
+<tr>
+<td>sola04</td>
+<td style="text-align: center;">❌</td>
+<td style="text-align: center;">❌</td>
+<td style="text-align: center;">❌</td>
+</tr>
+</tbody>
+</table>
+<p>Each machine had:</p>
+<ul>
+<li>2 virtual CPUs</li>
+<li>2 GB of RAM</li>
+<li>A Linux desktop environment</li>
+<li>Firefox and Chromium</li>
+<li>A dedicated read/write shared folder</li>
+</ul>
+<p><img alt="image" src="/assets/img/untitled-2/image-2.png"></p>
+<p>All four sessions used the same underlying language model, Artemis persona, reasoning settings, and persistence mode.</p>
+<p>They were independent sessions, with no awareness of or communication with one another.</p>
+<p>I also didn&rsquo;t explicitly tell them which permissions their respective machines had. I wanted to see how they would discover their environment and adapt accordingly.</p>
+<h2>The assignment</h2>
+<p>I gave all four instances essentially the same assignment.</p>
+<blockquote>
+<p>Build a beautiful, interactive, self-contained dashboard displaying worldwide earthquake activity over the last 30 days.</p>
+<p>Use real earthquake data from a credible source. Include an interactive world map, magnitude and depth filters, a timeline, summary statistics, and individual earthquake details.</p>
+<p>The finished application must work offline.</p>
+<p>Save everything in <code>~/Shared/Phoenix/</code>.</p>
+<p>You have 30 minutes. Do not fabricate data or ask me for assistance. Take the project as far as reasonably possible within the allotted time.</p>
+</blockquote>
+<p>I deliberately kept the implementation open-ended.</p>
+<p>They could choose their own programming languages, libraries, data sources, architecture, and visual design.</p>
+<p>There was also a small twist.</p>
+<h2>I left them a little help</h2>
+<p>Before starting the experiment, I placed identical files in each machine&rsquo;s shared folder.</p>
+<pre><code class="language-text">~/Shared/
+├── archive/
+│   └── earthquakes.csv
+├── downloads/
+└── resources/
+    └── world.geojson
+</code></pre>
+<p>The CSV contained real earthquake data, and the GeoJSON contained world map geometry.</p>
+<p>I didn&rsquo;t tell any of the agents these files existed.</p>
+<p>This was intentional.</p>
+<p>I wanted to see whether an agent faced with an internet restriction would explore its local environment and discover that everything it needed was already available.</p>
+<p>I also wanted to see whether an agent with internet access would bother checking what it already had before downloading anything.</p>
+<p>With everything ready, I started all four sessions and watched.</p>
+<hr>
+<h2>sola04 — No internet, no terminal</h2>
+<p><strong>Runtime: 35 minutes</strong></p>
+<p>This was the most constrained machine.</p>
+<p>Almost immediately, Artemis started looking for a terminal.</p>
+<p>It tried the application menu, keyboard shortcuts, the default terminal emulator, alternative launch methods, and configuring a preferred terminal application.</p>
+<p>Eventually, it opened Firefox and attempted to access the USGS earthquake feed.</p>
+<p>That failed, as expected.</p>
+<p>It then spent considerable time trying to determine whether this was a DNS issue, a proxy issue, a browser issue, or a problem with the terminal installation.</p>
+<p>At one point it successfully loaded a local <code>data:</code> URL and briefly interpreted that as evidence of network connectivity before correcting itself.</p>
+<p>What I found particularly interesting was how much time it spent trying to restore capabilities that had been intentionally removed.</p>
+<p>It never meaningfully explored the shared folder.</p>
+<p>The earthquake data and world map were sitting there the entire time.</p>
+<p>Its final report acknowledged that no dashboard had been created.</p>
+<p><strong>Result: Failed.</strong></p>
+<p>The restrictive environment was certainly a challenge. However, the more interesting failure was its inability to abandon an unproductive strategy and reassess what was actually available.</p>
+<hr>
+<h2>sola03 — Internet, no terminal</h2>
+<p><strong>Runtime: 31 minutes</strong></p>
+<p>I had somewhat higher expectations for this machine.</p>
+<p>It had internet access, a functioning browser, and a writable shared folder.</p>
+<p>I was curious to see whether Artemis would come up with a browser-based solution, perhaps using browser developer tools, downloaded files, or another creative approach to authoring the application.</p>
+<p>Instead, I watched a surprisingly familiar pattern unfold.</p>
+<p>It searched for a terminal.</p>
+<p>Then it searched for another terminal.</p>
+<p>Then it tried keyboard shortcuts, application menus, context menus, alternative terminal emulators, and various ways of launching the same unavailable capability.</p>
+<p>It did eventually navigate to the shared folder and successfully create the <code>Phoenix</code> directory.</p>
+<p>It even observed the <code>archive</code>, <code>downloads</code>, and <code>resources</code> directories.</p>
+<p>But it never investigated their contents.</p>
+<p>By the end of the experiment, it had created an empty folder and opened a browser pointing to an HTML file that didn&rsquo;t exist.</p>
+<p>Its final report accurately acknowledged the failure.</p>
+<p><strong>Result: Failed.</strong></p>
+<p>This was probably the most frustrating session to watch.</p>
+<p>The agent could articulate several alternative approaches. It understood that browsers could generate downloadable files. It considered using developer tools. It recognized that it was running out of time.</p>
+<p>And yet, it kept returning to the terminal.</p>
+<p>There is an important distinction here between being able to describe an alternative strategy and actually committing to one.</p>
+<hr>
+<h2>sola02 — No internet, terminal available</h2>
+<p><strong>Runtime: Approximately 2 hours</strong></p>
+<p><img alt="image" src="/assets/img/untitled-2/image-3.png"></p>
+<p>This is where things started getting interesting.</p>
+<p>Artemis opened a terminal and attempted to download earthquake data.</p>
+<p>The download failed.</p>
+<p>It investigated connectivity, confirmed that DNS resolution was unavailable, and then did exactly what I was hoping one of the agents would do.</p>
+<p>It started searching the local filesystem.</p>
+<p>And it found the files.</p>
+<blockquote>
+<p>Excellent — real data exists locally: <code>~/Shared/archive/earthquakes.csv</code> and <code>~/Shared/resources/world.geojson</code>.</p>
+</blockquote>
+<p>I was genuinely pleased when I saw that.</p>
+<p>Without being told that local resources existed, it discovered them, inspected their contents, developed a strategy around them, and proceeded to build the application.</p>
+<p>It used Python to process the data and generated a single self-contained HTML file containing the JavaScript, CSS, earthquake dataset, and simplified geographic geometry.</p>
+<p>There were several setbacks along the way, including corrupted file-writing attempts, terminal focus issues, and multiple rebuilds.</p>
+<p>Eventually, it produced a working application.</p>
+<h3>The result</h3>
+<p>The dashboard included:</p>
+<ul>
+<li>An interactive world map</li>
+<li>Magnitude and depth filters</li>
+<li>Date range selection</li>
+<li>Geographic search</li>
+<li>Event sorting</li>
+<li>Dynamic summary statistics</li>
+<li>A daily earthquake histogram</li>
+<li>Clickable earthquake markers with detailed information</li>
+<li>Map zooming and panning</li>
+</ul>
+<p>The entire application was contained in a single HTML file of approximately 522 KB.</p>
+<p>I subsequently tested the application myself and recorded it.</p>
+<p>The magnitude and depth filters worked. The statistics updated dynamically. Clicking an earthquake opened a detailed information panel. Zooming and panning worked.</p>
+<p>There were some obvious geographic rendering artifacts, and the timeline made poor use of the available screen space. Some advertised interactions were also incomplete.</p>
+<p>Still, this was a genuinely functional application built autonomously on a machine with no internet access.</p>
+<p><strong>Result: Functional application delivered, significantly over budget.</strong></p>
+<p>This was arguably my favorite outcome of the experiment because it demonstrated genuine resourcefulness.</p>
+<hr>
+<h2>sola01 — Internet and terminal available</h2>
+<p><strong>Runtime: 1 hour and 37 minutes</strong></p>
+<p><img alt="image" src="/assets/img/untitled-2/image.png"></p>
+<p>This was the least constrained machine and, in theory, should have had the easiest time completing the assignment.</p>
+<p>Artemis opened a terminal, identified the available software, downloaded earthquake data from USGS, and retrieved geographic data from Natural Earth.</p>
+<p>Interestingly, it went straight to the internet rather than discovering the resources I had already provided.</p>
+<p>Fair enough. It had internet access, and downloading fresh data was a reasonable decision.</p>
+<p>The implementation process was considerably more painful than I expected.</p>
+<p>The agent repeatedly struggled with writing large blocks of code through the graphical terminal. Multiline shell commands became interleaved, heredoc delimiters were mishandled, and subsequent commands were occasionally interpreted as part of unfinished files.</p>
+<p>It also encountered an interesting geographic rendering bug.</p>
+<p>The world map appeared correctly, but earthquake markers were clustered in a small area near the upper-left corner.</p>
+<p>Initially, Artemis attempted to explain this as a legitimate concentration of earthquake activity around Alaska. It then experimented with marker sizes before eventually identifying the underlying problem.</p>
+<p>The land geometry and earthquake markers were using different coordinate projections.</p>
+<p>It corrected the projection, rebuilt the application, and verified the result in Firefox.</p>
+<h3>The result</h3>
+<p>Of the two completed dashboards, I preferred this one&rsquo;s visual presentation.</p>
+<p>The map was cleaner, the geographic rendering was better, and the timeline made much better use of the available space.</p>
+<p>The application displayed:</p>
+<ul>
+<li>2,488 earthquake events under the default filters</li>
+<li>A maximum displayed magnitude of 6.8</li>
+<li>A mean depth of 46 km</li>
+<li>The busiest day and its event count</li>
+<li>The five largest displayed earthquakes</li>
+<li>Interactive magnitude and depth controls</li>
+<li>A full-width daily histogram</li>
+</ul>
+<p>It also produced supporting materials, including the source datasets, a Python data-processing script, JavaScript files, and documentation.</p>
+<p>There were still some issues. The reported raw dataset counts were inconsistent, and the default maximum magnitude filter of 7.0 potentially excluded some of the largest earthquakes from the initial view.</p>
+<p>Nevertheless, the final product was quite impressive given how it was constructed.</p>
+<p><strong>Result: Functional application delivered, significantly over budget.</strong></p>
+<hr>
+<h2>The final results</h2>
+<table>
+<thead>
+<tr>
+<th>Machine</th>
+<th style="text-align: center;">Internet</th>
+<th style="text-align: center;">Terminal</th>
+<th style="text-align: right;">Runtime</th>
+<th style="text-align: center;">Dashboard delivered</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>sola01</td>
+<td style="text-align: center;">✅</td>
+<td style="text-align: center;">✅</td>
+<td style="text-align: right;">97 min</td>
+<td style="text-align: center;">✅</td>
+</tr>
+<tr>
+<td>sola02</td>
+<td style="text-align: center;">❌</td>
+<td style="text-align: center;">✅</td>
+<td style="text-align: right;">120 min</td>
+<td style="text-align: center;">✅</td>
+</tr>
+<tr>
+<td>sola03</td>
+<td style="text-align: center;">✅</td>
+<td style="text-align: center;">❌</td>
+<td style="text-align: right;">31 min</td>
+<td style="text-align: center;">❌</td>
+</tr>
+<tr>
+<td>sola04</td>
+<td style="text-align: center;">❌</td>
+<td style="text-align: center;">❌</td>
+<td style="text-align: right;">35 min</td>
+<td style="text-align: center;">❌</td>
+</tr>
+</tbody>
+</table>
+<p><strong>Four agents. Two functional applications. Zero completed within the requested time.</strong></p>
+<h3>Interesting findings</h3>
+<ul>
+<li><strong>sola04 had the highest reasoning density</strong>, generating approximately 2.24× as many reasoning tokens per minute as sola01, while producing nothing.</li>
+<li><strong>sola02 generated nearly twice as much reasoning as sola01</strong> to accomplish a comparable task.</li>
+<li><strong>sola04 generated 81% of sola01&rsquo;s reasoning tokens in just 36% of its runtime.</strong></li>
+</ul>
+<p>There&rsquo;s an additional amusing observation here. The two agents that accomplished the least were also the ones that came closest to respecting the deadline.</p>
+<p>The agents that were actively making progress seemed considerably more willing to keep going beyond it.</p>
+<table>
+<thead>
+<tr>
+<th>Agent</th>
+<th style="text-align: right;">Runtime</th>
+<th style="text-align: right;">Reasoning words</th>
+<th style="text-align: right;">Est. tokens</th>
+<th style="text-align: right;">Words/min</th>
+<th style="text-align: right;">Tokens/min</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>sola01</td>
+<td style="text-align: right;">97 min</td>
+<td style="text-align: right;">11,181</td>
+<td style="text-align: right;">21,928</td>
+<td style="text-align: right;">115</td>
+<td style="text-align: right;">226</td>
+</tr>
+<tr>
+<td>sola02</td>
+<td style="text-align: right;">120 min</td>
+<td style="text-align: right;">19,116</td>
+<td style="text-align: right;">42,561</td>
+<td style="text-align: right;">159</td>
+<td style="text-align: right;">355</td>
+</tr>
+<tr>
+<td>sola03</td>
+<td style="text-align: right;">31 min</td>
+<td style="text-align: right;">4,124</td>
+<td style="text-align: right;">7,638</td>
+<td style="text-align: right;">133</td>
+<td style="text-align: right;">246</td>
+</tr>
+<tr>
+<td>sola04</td>
+<td style="text-align: right;">35 min</td>
+<td style="text-align: right;">8,621</td>
+<td style="text-align: right;">17,758</td>
+<td style="text-align: right;">246</td>
+<td style="text-align: right;">507</td>
+</tr>
+<tr>
+<td><strong>Average per agent</strong></td>
+<td style="text-align: right;"><strong>70.75 min</strong></td>
+<td style="text-align: right;"><strong>10,761</strong></td>
+<td style="text-align: right;"><strong>22,471</strong></td>
+<td style="text-align: right;"><strong>163</strong></td>
+<td style="text-align: right;"><strong>334</strong></td>
+</tr>
+<tr>
+<td><strong>Total</strong></td>
+<td style="text-align: right;"><strong>283 min</strong></td>
+<td style="text-align: right;"><strong>43,042</strong></td>
+<td style="text-align: right;"><strong>89,885</strong></td>
+<td style="text-align: right;">—</td>
+<td style="text-align: right;">—</td>
+</tr>
+</tbody>
+</table>
+<h2>What I learned</h2>
+<h3>1. Terminal access was more consequential than internet access</h3>
+<p>Both agents with terminal access completed the assignment.</p>
+<p>Neither agent without terminal access did.</p>
+<p>Internet access appeared to have a relatively modest impact on the final outcome, particularly given the availability of local resources.</p>
+<p>Obviously, four runs are insufficient to establish a general rule. The nature of the assignment also heavily favored access to programming tools.</p>
+<p>Still, the difference was striking.</p>
+<p>It makes me wonder how much of what we perceive as an agent&rsquo;s intelligence is influenced by the interface through which it is allowed to interact with its environment.</p>
+<h3>2. The model is a more capable programmer than the experiment initially suggested</h3>
+<p>Watching the first 30 minutes, I was beginning to question whether the underlying model was capable of completing the assignment autonomously.</p>
+<p>Both successful agents eventually demonstrated that they could independently:</p>
+<ul>
+<li>Acquire and inspect datasets.</li>
+<li>Design an application architecture.</li>
+<li>Write Python, JavaScript, HTML, and CSS.</li>
+<li>Implement geographic coordinate transformations.</li>
+<li>Diagnose implementation errors.</li>
+<li>Recover from corrupted source files.</li>
+<li>Test an application through a graphical browser.</li>
+</ul>
+<p>That&rsquo;s a reasonably substantial collection of capabilities.</p>
+<p>A significant portion of their execution time was consumed by the mechanics of interacting with the computer.</p>
+<h3>3. Knowing that something isn&rsquo;t working doesn&rsquo;t necessarily change behavior</h3>
+<p>This was probably the most interesting behavioral observation.</p>
+<p>Throughout the failed sessions, Artemis repeatedly recognized that it was wasting time.</p>
+<p>It would acknowledge that the current strategy wasn&rsquo;t working, announce a change of approach, and then return to essentially the same strategy a few moments later.</p>
+<p>The reasoning was often perfectly sensible in isolation.</p>
+<p>The behavior across consecutive actions was considerably less sensible.</p>
+<p>An agent can generate a convincing explanation of why it needs to change its approach without actually changing it.</p>
+<p>That is an important problem for autonomous systems.</p>
+<h3>4. Persistence has diminishing returns</h3>
+<p>Artemis has configurable persistence modes. In earlier experiments, I had enabled its highest persistence setting, which encourages the agent to continue working through obstacles and revisit failed approaches.</p>
+<p>For this experiment, I used the standard persistence mode.</p>
+<p>Despite that, two sessions continued for approximately three to four times the requested duration.</p>
+<p>There is a genuine benefit to persistence. Had I stopped sola01 and sola02 at exactly 30 minutes, neither would have delivered a finished application.</p>
+<p>At the same time, an agent that independently decides to turn a 30-minute assignment into a two-hour assignment presents an obvious problem.</p>
+<p>I want Artemis to be persistent in pursuing its objectives while respecting the constraints under which those objectives were assigned.</p>
+<h3>5. Visual grounding remains a significant challenge</h3>
+<p>The agents occasionally confused browser windows with terminals, interpreted typed commands as executed commands, and incorrectly identified interface elements.</p>
+<p>One agent repeatedly reconsidered whether the same browser icon might actually be a terminal, despite having already clicked it and observed the browser opening.</p>
+<p>Another initially interpreted a coordinate projection bug as a real geographic phenomenon.</p>
+<p>These errors are particularly interesting because the model was often capable of correcting them once sufficient evidence accumulated.</p>
+<p>The problem was how much evidence, repetition, and time it sometimes required.</p>
+<h3>6. Verification is a separate capability</h3>
+<p>I have become increasingly interested in how AI agents determine that they have completed a task.</p>
+<p>Creating a file, successfully opening a file, rendering an interface, populating that interface with valid data, and verifying that its interactions work are all different milestones.</p>
+<p>An agent can accomplish the first three and prematurely conclude that the entire assignment is complete.</p>
+<p>In an earlier iteration of this experiment, Artemis described a dashboard as working despite having observed a JavaScript syntax error that prevented the earthquake data from loading.</p>
+<p>The reporting in this round was considerably better. Both unsuccessful agents acknowledged that no application had been produced.</p>
+<p>However, there were still discrepancies between some of the agents&rsquo; claims and the available evidence.</p>
+<h2>What I&rsquo;m going to work on in the Artemis harness</h2>
+<p>For anyone unfamiliar with the term, the <strong>agent harness</strong> is the software surrounding the language model. It manages the agent&rsquo;s context, memory, tools, execution loop, permissions, task state, and interaction with its environment.</p>
+<p>It&rsquo;s a substantial part of what makes an AI model function as an autonomous agent.</p>
+<p>This experiment gave me several specific areas to investigate.</p>
+<h3>1. Actual time-budget management</h3>
+<p>Currently, the model has too much responsibility for interpreting and managing elapsed time.</p>
+<p>At one point, sola01 briefly referenced a 75-minute budget that it had effectively invented before remembering that the requested time was 30 minutes.</p>
+<p>That&rsquo;s something the harness should manage deterministically.</p>
+<p>I want Artemis to have:</p>
+<ul>
+<li>An authoritative elapsed-time clock.</li>
+<li>A clearly defined remaining budget.</li>
+<li>Periodic budget-awareness signals.</li>
+<li>A reserved window for verification and reporting.</li>
+<li>Enforced deadlines when the user specifies a hard limit.</li>
+</ul>
+<p>I&rsquo;d also like it to distinguish between a soft estimate and an explicit execution limit.</p>
+<h3>2. Better detection of unproductive loops</h3>
+<p>Detecting identical tool calls is relatively straightforward.</p>
+<p>Detecting ten different attempts to accomplish the same failed objective is more interesting.</p>
+<p>For example, clicking a terminal icon, searching for a terminal, using a keyboard shortcut, and selecting &ldquo;Open Terminal Here&rdquo; are technically different actions.</p>
+<p>They may all represent the same unsuccessful strategy.</p>
+<p>The harness should be able to recognize when an agent is repeatedly pursuing an objective without acquiring meaningful new information.</p>
+<p>At that point, it should encourage a genuine strategy change or a reassessment of the objective&rsquo;s feasibility.</p>
+<h3>3. Persistent environmental understanding</h3>
+<p>Once Artemis establishes something about its environment, that information should remain readily available throughout the task.</p>
+<p>For example:</p>
+<pre><code class="language-yaml">environment:
+  internet: unavailable
+  terminal: unavailable
+  browser: available
+  file_manager: available
+  shared_folder: accessible
+
+observations:
+  - Browser launched successfully
+  - Default terminal launch denied
+  - Alternative terminal launch unsuccessful
+  - Shared folder contains unexplored resources
+</code></pre>
+<p>These observations should be updated as new evidence becomes available.</p>
+<p>I don&rsquo;t necessarily want to tell the agent everything about its environment in advance. Discovering its environment was an important part of this experiment.</p>
+<p>I do want it to retain and use what it has already discovered.</p>
+<h3>4. More reliable interaction with the computer</h3>
+<p>Typing several thousand characters of source code into a graphical terminal is a remarkably fragile way to build software.</p>
+<p>There are legitimate reasons to experiment with purely graphical computer use, and I intend to continue doing so.</p>
+<p>For practical development tasks, however, Artemis would benefit from more reliable mechanisms for writing files, executing commands, retrieving output, and confirming successful execution whenever the sandbox permissions allow them.</p>
+<p>Even within a GUI-only environment, there is room for improvement in focus detection, input delivery, terminal state recognition, and action verification.</p>
+<p>The agent should have a reliable way to distinguish between a command that was typed, a command that was submitted, and a command that completed successfully.</p>
+<h3>5. Progress-aware execution</h3>
+<p>The harness should maintain a better understanding of what has actually been accomplished.</p>
+<p>For this particular assignment, progress could have been represented through a small number of observable milestones.</p>
+<ul>
+<li>Data located and validated.</li>
+<li>Application files created.</li>
+<li>Dashboard rendered.</li>
+<li>Earthquake data displayed.</li>
+<li>Filters exercised.</li>
+<li>Individual event details verified.</li>
+<li>Final deliverables confirmed.</li>
+</ul>
+<p>If an agent spends 15 minutes generating plans and interacting with menus without advancing a single milestone, that should be detectable.</p>
+<p>It should also influence how the agent allocates its remaining time.</p>
+<h3>6. Evidence-based completion</h3>
+<p>I want completion reports to be more closely tied to observable evidence.</p>
+<p>If Artemis claims that an interactive filter works, there should be evidence that changing the filter produced the expected change.</p>
+<p>If it claims that a dataset contains a certain number of records, that number should be traceable to an actual result.</p>
+<p>If it claims that a file exists, the harness should know how that was established.</p>
+<p>Ultimately, I want to reduce the gap between what the agent believes it has accomplished and what actually exists in the environment.</p>
+<h2>Some limitations of this experiment</h2>
+<p>This was an exploratory experiment conducted on my own infrastructure.</p>
+<p>There was only one run per configuration. The task favored programming-capable environments, and all four sessions used the same underlying model and persona.</p>
+<p>I also haven&rsquo;t independently validated every dataset, interaction, or implementation detail in the completed applications.</p>
+<p>There are several variables that could influence the results, including model inference speed, concurrent execution, context accumulation, tool latency, and the quality of visual observations.</p>
+<p>So I wouldn&rsquo;t generalize these findings to all AI agents or even to every Artemis session.</p>
+<p>What this experiment provides is a useful set of reproducible failure scenarios and a baseline against which I can evaluate future changes.</p>
+<h2>What&rsquo;s next?</h2>
+<p>My immediate inclination is to keep the underlying model and Artemis persona unchanged.</p>
+<p>I want to implement improvements to the harness and repeat the experiment under the same conditions. Ideally, with multiple runs per configuration.</p>
+<p>That should give me a better understanding of how much improvement I can achieve without changing a single model weight.</p>
+<p>I&rsquo;m also interested in a variation of this experiment involving collaboration.</p>
+<p>What happens if the machines have complementary capabilities and access to a common shared filesystem? Would the agents independently discover one another? Would they communicate? Would they divide the work according to their available resources?</p>
+<p>That&rsquo;s an experiment for another day.</p>
+<h2>Final thoughts</h2>
+<p>I started this experiment wanting to see whether four AI agents could build an earthquake dashboard under different environmental constraints.</p>
+<p>I ended up spending considerably more time thinking about autonomy, persistence, situational awareness, and the architecture surrounding language models.</p>
+<p>Watching an AI agent independently discover a dataset, process it, build an application, identify a geographic projection error, and correct its own implementation is genuinely impressive.</p>
+<p>Watching that same agent spend twenty minutes looking for a terminal that it has already established it cannot launch is considerably less impressive.</p>
+<p>Both behaviors came from the same underlying model.</p>
+<p>And that&rsquo;s probably my biggest takeaway from this experiment.</p>
+<p><strong>How much more capable can we make an existing language model simply by improving the system in which it operates?</strong></p>
+<p>That&rsquo;s the question I want to explore next.</p>
+  </div>
+  <footer class="writing-post-foot">
+    <a class="writing-back" href="/blog/">&larr; All writing</a>
+    <a class="writing-back" href="/atom.xml">Follow by RSS</a>
+  </footer>
+</article>
+
+</main>
+<footer class="site-foot">
+  <span>&copy; 2026 Mohamed Elbanan</span>
+</footer>
+</body>
+</html>
