@@ -1,16 +1,11 @@
 # elbanan.github.io
 
-Personal blog of Mohamed Elbanan, MD. Built with plain Jekyll, deployed via GitHub Actions.
+Personal site of Mohamed Elbanan, MD. `src/build.py` turns `src/` into the plain
+HTML at the root of this repo, and GitHub Actions deploys every push to `master`.
 
-## Writing a post
+- **Posts:** write and publish them from the Blog tab in Artemis. They land in `src/content/posts/`.
+- **Papers:** edit `src/papers.yaml`. Papers marked `selected: true` also appear on the home page.
+- **Software:** edit `projects` in `src/site.yaml`.
+- **About:** edit `src/content/about.md` for the text and `src/about.yaml` for the lists.
 
-Add a file to `_posts/` named `YYYY-MM-DD-slug.md` with front matter:
-
-    ---
-    layout: post
-    title: The Title
-    date: YYYY-MM-DD HH:MM:SS -0600
-    tags: [optional, tags]
-    ---
-
-Deploys automatically on push to `master`.
+Rebuild with `python3 src/build.py`. Don't edit the generated HTML by hand.

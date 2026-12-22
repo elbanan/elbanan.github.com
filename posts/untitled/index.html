@@ -4,41 +4,36 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>How hard should my AI think? — Mohamed Elbanan, MD, CIIP</title>
-<meta name="description" content="My home AI assistant has a thinking budget problem, and it's the interesting kind of problem to have.">
+<meta name="description" content="My home AI assistant has a thinking budget problem, and it&#x27;s the interesting kind of problem to have.">
 <script src="/assets/theme.js"></script>
-<link rel="stylesheet" href="/assets/style.css?v=41dc033a5276">
+<link rel="preload" href="/assets/fonts/atkinson-next.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="/assets/style.css?v=e22ce9803cba">
 <link rel="alternate" type="application/atom+xml" href="/atom.xml" title="Mohamed Elbanan, MD, CIIP">
-<link rel="icon" href="/favicon.svg" type="image/svg+xml">
+<link rel="icon" type="image/png" sizes="32x32" href="/assets/img/favicon/favicon-32x32.png">
+<link rel="apple-touch-icon" href="/assets/img/favicon/apple-touch-icon.png">
 <meta property="og:title" content="How hard should my AI think? — Mohamed Elbanan, MD, CIIP">
-<meta property="og:description" content="My home AI assistant has a thinking budget problem, and it's the interesting kind of problem to have.">
+<meta property="og:description" content="My home AI assistant has a thinking budget problem, and it&#x27;s the interesting kind of problem to have.">
 <meta property="og:type" content="website">
 </head>
 <body>
-<header class="site-head">
-  <nav class="nav" aria-label="Main navigation">
-    <a class="brand" href="/" aria-label="mo.md home">mo<span class="brand-dot">.</span>md</a>
-    <div class="nav-links">
-      <a href="/blog/">Writing</a>
-      <a href="/about/">About</a>
-      <a href="/atom.xml">RSS</a>
-      <button type="button" class="theme-toggle" data-theme-toggle hidden></button>
-    </div>
+<a class="skip" href="#main">Skip to content</a>
+<header class="site-header">
+  <a class="site-name" href="/">Mohamed Elbanan, MD</a>
+  <nav class="site-nav" aria-label="Main">
+    <a href="/blog/" aria-current="page">Writing</a>
+    <a href="/research/">Research</a>
+    <a href="/about/">About</a>
+    <button type="button" class="theme-toggle" data-theme-toggle hidden></button>
   </nav>
 </header>
-<main class="wrap">
-<article class="writing-post prose">
-  <header class="writing-post-head">
-    <a class="writing-back" href="/blog/">&larr; All writing</a>
-    <h1>How hard should my AI think?</h1>
-    <div class="writing-post-details">
-      <a class="writing-author" href="/about/">
-        <img src="/assets/img/elbananmd.jpg" width="36" height="36" alt="">Mohamed Elbanan, MD, CIIP
-      </a>
-      <span class="writing-meta"><time datetime="2026-12-18">Dec 18, 2026</time> &middot; 6 min read</span>
-    </div>
+<main id="main">
+<article>
+  <header class="row row-title">
+    <p class="row-label"><time datetime="2026-12-18">December 18, 2026</time><br>6 min read</p>
+    <h1 class="post-title">How hard should my AI think?</h1>
   </header>
-  <div class="writing-body">
-    <p>My home AI assistant has a thinking budget problem, and it&rsquo;s the interesting kind of problem to have.</p>
+  <div class="row row-text"><div class="row-body prose">
+<p>My home AI assistant has a thinking budget problem, and it&rsquo;s the interesting kind of problem to have.</p>
 <p>The setup, briefly: I run my own LLM stack at home — a number of Nvidia-DGX spark machines that power an assistant that reads my email, tracks my calendar, and generally knows where everything is. It works. Most of the time it works well.</p>
 <p>The annoyance is that it treats every almost message the same, which is largely due to the manual level of reasoning that I have to select. Ask it to reschedule an appointment and it spins up the full reasoning pipeline, the same one it uses for a multi-constraint PACS integration question. Meanwhile, the reverse also happens: a genuinely complex architecture question gets a shallow pass because the router heuristics guessed low. One knob, badly tuned, for everything.</p>
 <p>Anyone who has watched a model spend thirty seconds producing a beautiful answer to &ldquo;what&rsquo;s on my calendar today?&rdquo; knows the feeling. Correct. Unhurried. Unnecessary.</p>
@@ -80,16 +75,15 @@
 <p>Corpus built and verified. Rubric stress-tested on fifty labels; the 12,563-turn judged run is next, then the tool predictor, which needs no judge at all &mdash; the logs already answered that question. The humbling arithmetic, before anyone asks: a router saving tokens on an efficient local model is a quality-of-life optimization, not an infrastructure transformation. The win is fewer sluggish over-thought replies and, more interestingly, a dataset that tells me how I actually use the thing.</p>
 <p>That data I&rsquo;ll have soon. Next part when the router earns its keep — or doesn&rsquo;t. Both results go up here; negative results from home labs are half the literature that never gets written.</p>
 <p>&mdash; Mo</p>
-  </div>
-  <footer class="writing-post-foot">
-    <a class="writing-back" href="/blog/">&larr; All writing</a>
-    <a class="writing-back" href="/atom.xml">Follow by RSS</a>
-  </footer>
+  </div></div>
 </article>
+<nav class="row" aria-label="More writing"><p class="row-body"><a href="/blog/">All writing</a></p></nav>
 
 </main>
-<footer class="site-foot">
-  <span>&copy; 2026 Mohamed Elbanan</span>
+<footer class="site-footer">
+  <a href="https://github.com/elbanan" rel="me">GitHub</a>
+  <a href="https://orcid.org/0000-0002-9517-5764" rel="me">ORCID</a>
+  <a href="/atom.xml">RSS</a>
 </footer>
 </body>
 </html>

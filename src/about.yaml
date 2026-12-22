@@ -1,0 +1,11 @@
+# Lists shown under the text on /about/.
+- heading: Training
+  items:
+    - [University of Pennsylvania, "Fellowship in abdominal imaging and imaging informatics, 2022–2023"]
+    - ["Yale New Haven Health, Bridgeport Hospital", "Residency in diagnostic radiology, 2018–2022"]
+    - [MD Anderson Cancer Center, "Imaging research, 2013–2017"]
+    - ["Alexandria University, Egypt", "MD, 2011"]
+- heading: Service
+  items:
+    - [RSNA Radiology News, Editorial board member]
+    - [Missouri Radiological Society, "Chair, Informatics Committee"]

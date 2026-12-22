@@ -2,10 +2,11 @@ site_title: "Mohamed Elbanan, MD, CIIP"
 description: "Radiology, imaging informatics, and the software written in between. Notes and projects by Mohamed Elbanan, MD, CIIP."
 url: "https://elbanan.github.io"
 github: "https://github.com/elbanan"
+orcid: "https://orcid.org/0000-0002-9517-5764"
 
 # Only repos Mo CREATED (not forks), public -- per Mo 2026-12-17.
 projects:
-  - name: radtorch
+  - name: RADTorch
     url: https://github.com/radtorch/radtorch
     desc: RADTorch, the radiology machine learning toolkit. On PyPI, with full docs.
   - name: siwa

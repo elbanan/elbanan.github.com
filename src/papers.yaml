@@ -1,0 +1,59 @@
+# Publications shown on /research/, grouped by topic in the order listed here.
+# `selected: true` also shows a paper on the home page.
+- topic: AI in radiology
+  papers:
+    - title: Large-Scale Evaluation of Machine Learning Models in Identifying Follow-Up Recommendations in Radiology Reports
+      venue: Radiology
+      year: 2025
+      url: https://doi.org/10.1148/radiol.242167
+      selected: true
+    - title: Evaluating Large Language Models for Context-Aware Summarization of Emergency Department Notes for Radiologic Interpretation
+      venue: RSNA Annual Meeting
+      year: 2025
+      selected: true
+    - title: Artificial Intelligence in Trauma Imaging
+      venue: Trauma Computed Tomography
+      year: 2023
+      url: https://doi.org/10.1007/978-3-031-45746-3_14
+      role: First author
+    - title: "Artificial Intelligence in Diagnostic Radiology: Where Do We Stand, Challenges, and Opportunities"
+      venue: Journal of Computer Assisted Tomography
+      year: 2022
+      url: https://doi.org/10.1097/RCT.0000000000001247
+
+- topic: Radiomics and quantitative imaging
+  papers:
+    - title: Predicting Tumor Recurrence on Baseline MR Imaging in Patients With Early-Stage Hepatocellular Carcinoma Using Deep Machine Learning
+      venue: Scientific Reports
+      year: 2023
+      url: https://doi.org/10.1038/s41598-023-34439-7
+    - title: "Radiomics in Abdominopelvic Solid-Organ Oncologic Imaging: Current Status"
+      venue: American Journal of Roentgenology
+      year: 2022
+      url: https://doi.org/10.2214/AJR.22.27695
+      role: Co-first author
+      selected: true
+    - title: "Dynamic Contrast-Enhanced MRI Detects Acute Radiotherapy-Induced Alterations in Mandibular Microvasculature"
+      venue: Scientific Reports
+      year: 2016
+      url: https://doi.org/10.1038/srep29864
+
+- topic: Body imaging
+  papers:
+    - title: "Adrenal Cortical Adenoma: Current Update, Imaging Features, Atypical Findings, and Mimics"
+      venue: Abdominal Radiology
+      year: 2020
+      url: https://doi.org/10.1007/s00261-019-02215-9
+      role: First author
+
+- topic: Imaging genomics
+  papers:
+    - title: Imaging Genomics in Gliomas
+      venue: The Cancer Journal
+      year: 2015
+      url: https://doi.org/10.1097/PPO.0000000000000120
+    - title: "Imaging Genomics of Glioblastoma: State of the Art Bridge Between Genomics and Neuroradiology"
+      venue: Neuroimaging Clinics of North America
+      year: 2015
+      url: https://doi.org/10.1016/j.nic.2014.09.010
+      role: First author

@@ -1,12 +1,31 @@
-<div class="hero">
-  <img class="home-avatar" src="$root/assets/img/elbananmd.jpg" width="64" height="64" alt="">
-  <h1>Mohamed Elbanan<span>, MD, CIIP</span></h1>
-  <p class="lede">I’m a radiologist and vice chair of radiology informatics at the University of Missouri. I write about imaging, AI, and the software I build around them.</p>
-</div>
-
-<section class="section" id="writing">
-  <div class="section-head"><h2>Recent writing</h2><a class="more" href="$root/blog/">all posts &rarr;</a></div>
-  <ul class="postlist">
-$posts_home
-  </ul>
+<section class="row row-title">
+  <figure class="portrait" id="portrait">
+    <img src="$root/assets/img/elbananmd.jpg" width="400" height="400" alt="Mohamed Elbanan" draggable="false">
+    <figcaption hidden></figcaption>
+  </figure>
+  <div>
+    <h1>I’m a radiologist who builds and tests AI for radiology.</h1>
+    <p class="lede">I’m an Assistant Professor of Radiology and Vice Chair of Radiology Informatics at the University of Missouri. I write here about radiology, artificial intelligence, and technology.</p>
+  </div>
 </section>
+
+<section class="row" id="writing">
+  <h2 class="row-label">Writing</h2>
+  <div class="row-body">
+    <ul class="entries">
+$posts_home
+    </ul>
+    <p class="more"><a href="$root/blog/">All writing</a></p>
+  </div>
+</section>
+
+<section class="row">
+  <h2 class="row-label">Selected research</h2>
+  <div class="row-body">
+    <ul class="entries">
+$papers_home
+    </ul>
+    <p class="more"><a href="$root/research/">All research</a></p>
+  </div>
+</section>
+<script src="$root/assets/window-level.js" defer></script>
