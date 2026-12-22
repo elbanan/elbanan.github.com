@@ -76,19 +76,12 @@ def byline(p: dict) -> str:
     )
 
 
-def post_card(p: dict, kind: str = "card") -> str:
-    """A post in a list: words on one side, its first image (if any) on the other."""
-    url = f'/posts/{html.escape(p["slug"])}/'
-    picture = (
-        f'<a class="thumb" href="{url}" tabindex="-1" aria-hidden="true">'
-        f'<img src="{html.escape(p["image"])}" alt=""{"" if kind == "feature" else " loading=" + chr(34) + "lazy" + chr(34)}></a>'
-        if p["image"] else ""
-    )
+def post_card(p: dict) -> str:
+    """A post in a list."""
     summary = f'<p class="summary">{html.escape(p["description"])}</p>' if p["description"] else ""
-    level = "h2" if kind == "feature" else "h3"
     return (
-        f'<article class="{kind}{"" if picture else " no-thumb"}">{picture}<div>'
-        f'<{level}><a href="{url}">{html.escape(p["title"])}</a></{level}>{summary}{byline(p)}</div></article>'
+        f'<article class="card"><h3><a href="/posts/{html.escape(p["slug"])}/">{html.escape(p["title"])}</a></h3>'
+        f'{summary}{byline(p)}</article>'
     )
 
 
@@ -141,7 +134,6 @@ for p in sorted((SRC / "content" / "posts").glob("*.md")):
             "slug": slug,
             "minutes": minutes,
             "html": body_html,
-            "image": (re.search(r'<img[^>]*\ssrc="([^"]+)"', body_html) or [None, ""])[1],
         }
     )
 posts.sort(key=lambda x: x["date"], reverse=True)
@@ -184,13 +176,7 @@ blog_body = tpl("blog.html").substitute(archive="\n".join(blog_sections))
 
 # ---- home ------------------------------------------------------------------
 home_body = tpl("home.html").safe_substitute(
-    feature="\n".join(post_card(p, "feature") for p in posts[:1]),
-    posts_home="\n".join(post_card(p) for p in posts[1:8]),
-    papers_home="\n".join(
-        entry(p["title"], f'<cite>{html.escape(p["venue"])}</cite>, {p["year"]}', p.get("url", ""))
-        for group in PAPERS for p in group["papers"] if p.get("selected")
-    ),
-    root="",
+    posts_home="\n".join(post_card(p) for p in posts[:8]), root="",
 )
 (ROOT / "index.html").write_text(
     page(SITE["site_title"], SITE["description"], home_body, section="/")

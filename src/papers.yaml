@@ -1,16 +1,13 @@
 # Publications shown on /research/, grouped by topic in the order listed here.
-# `selected: true` also shows a paper on the home page.
 - topic: AI in radiology
   papers:
     - title: Large-Scale Evaluation of Machine Learning Models in Identifying Follow-Up Recommendations in Radiology Reports
       venue: Radiology
       year: 2025
       url: https://doi.org/10.1148/radiol.242167
-      selected: true
     - title: Evaluating Large Language Models for Context-Aware Summarization of Emergency Department Notes for Radiologic Interpretation
       venue: RSNA Annual Meeting
       year: 2025
-      selected: true
     - title: Artificial Intelligence in Trauma Imaging
       venue: Trauma Computed Tomography
       year: 2023
@@ -32,7 +29,6 @@
       year: 2022
       url: https://doi.org/10.2214/AJR.22.27695
       role: Co-first author
-      selected: true
     - title: "Dynamic Contrast-Enhanced MRI Detects Acute Radiotherapy-Induced Alterations in Mandibular Microvasculature"
       venue: Scientific Reports
       year: 2016
