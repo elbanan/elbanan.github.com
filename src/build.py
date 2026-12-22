@@ -21,7 +21,8 @@ OUT = ROOT
 STYLE_REVISION = hashlib.sha256((SRC / "style.css").read_bytes()).hexdigest()[:12]
 
 MD = markdown.Markdown(
-    extensions=["fenced_code", "tables", "sane_lists", "smarty"],
+    extensions=["fenced_code", "codehilite", "tables", "sane_lists", "smarty", "toc"],
+    extension_configs={"codehilite": {"guess_lang": False}, "toc": {"toc_depth": "2-3"}},
     output_format="html5",
 )
 
@@ -54,7 +55,7 @@ def page(title: str, description: str, content: str, root: str = "", section: st
 def row(label: str, items: list[str]) -> str:
     """A headed list of entries."""
     return (
-        f'<section class="group"><h2>{html.escape(label)}</h2>\n'
+        f'<section class="row"><h2 class="rail">{html.escape(label)}</h2>\n'
         f'<ul class="entries">\n{chr(10).join(items)}\n</ul></section>'
     )
 
@@ -69,6 +70,17 @@ def entry(title: str, meta: str = "", url: str = "", text: str = "", kind: str =
     return f'<li class="entry{" " + kind if kind else ""}"><h3>{heading}</h3>{body}{note}</li>'
 
 
+def text(value: str) -> str:
+    """Escape plain text, with curly apostrophes to match the posts."""
+    return html.escape(re.sub(r"(?<=\w)'(?=\w)", "\u2019", value))
+
+
+def headline(title: str) -> str:
+    """Set the part of a title after " - " as a second, lighter line."""
+    main, dash, rest = title.partition(" - ")
+    return f'{text(main)}<span class="dash"> - </span><span class="second">{text(rest)}</span>' if dash else text(title)
+
+
 def byline(p: dict) -> str:
     return (
         f'<p class="meta"><time datetime="{p["date"]}">{p["date_human"]}</time>'
@@ -78,9 +90,9 @@ def byline(p: dict) -> str:
 
 def post_card(p: dict) -> str:
     """A post in a list."""
-    summary = f'<p class="summary">{html.escape(p["description"])}</p>' if p["description"] else ""
+    summary = f'<p class="summary">{text(p["description"])}</p>' if p["description"] else ""
     return (
-        f'<article class="card"><h3><a href="/posts/{html.escape(p["slug"])}/">{html.escape(p["title"])}</a></h3>'
+        f'<article class="card"><h3><a href="/posts/{html.escape(p["slug"])}/">{headline(p["title"])}</a></h3>'
         f'{summary}{byline(p)}</article>'
     )
 
@@ -99,15 +111,45 @@ def paper_entry(p: dict) -> str:
     return entry(p["title"], meta, p.get("url", ""))
 
 
-def render_markdown(path: Path) -> tuple[dict, str]:
-    text = path.read_text()
+YES = '<span class="yes" role="img" aria-label="Yes"></span>'
+NO = '<span class="no" role="img" aria-label="No"></span>'
+
+
+def enrich(body: str) -> str:
+    """Give the patterns used in posts their own look. The words never change."""
+    # A paragraph that is one bold "Label: value" is a fact; any other all-bold paragraph is a key line.
+    body = re.sub(r"<p><strong>([A-Z]\w*(?: \w+)?:) ([^<]+)</strong></p>", r'<p class="fact"><span>\1</span> \2</p>', body)
+    body = re.sub(r"<p>(<strong>[^<]+</strong>)</p>", r'<p class="key">\1</p>', body)
+    # "### 1. Heading" hangs its number in the margin.
+    body = re.sub(r"(<h[23][^>]*>)(\d+\.) ", r'\1<span class="num">\2</span> ', body)
+    # Tables can be wider than the text; tick and cross emoji become quiet marks.
+    body = re.sub(r"<table>.*?</table>", lambda m: '<div class="table">' + m[0].replace("✅", YES).replace("❌", NO) + "</div>", body, flags=re.S)
+    # An image on its own line becomes a figure, captioned by its Markdown title if it has one.
+    def figure(m: re.Match) -> str:
+        title = re.search(r'\stitle="([^"]*)"', m[1])
+        caption = f"<figcaption>{title[1]}</figcaption>" if title else ""
+        return f"<figure>{m[1]}{caption}</figure>"
+    return re.sub(r"<p>(<img [^>]*>)</p>", figure, body)
+
+
+def contents(tokens: list[dict]) -> str:
+    """The contents list beside a post, or nothing when it has too few sections."""
+    if len(tokens) < 3:
+        return ""
+    links = "".join(f'<li><a href="#{t["id"]}">{text(html.unescape(t["name"]))}</a></li>' for t in tokens)
+    return f'<nav class="toc" aria-label="On this page"><ol>{links}</ol></nav>'
+
+
+def render_markdown(path: Path) -> tuple[dict, str, str]:
+    source = path.read_text()
     front = {}
-    if text.startswith("---"):
-        _, fm, body = text.split("---", 2)
+    if source.startswith("---"):
+        _, fm, body = source.split("---", 2)
         front = yaml.safe_load(fm) or {}
-        text = body.lstrip()
+        source = body.lstrip()
     MD.reset()
-    return front, MD.convert(text)
+    body = MD.convert(source)
+    return front, enrich(body), contents(MD.toc_tokens)
 
 
 with open(SRC / "site.yaml") as f:
@@ -123,8 +165,8 @@ for p in sorted((SRC / "content" / "posts").glob("*.md")):
     parts = p.stem.split("-", 3)
     date = f"{parts[0]}-{parts[1]}-{parts[2]}"
     slug = parts[3] if len(parts) > 3 else parts[-1]
-    meta, body_html = render_markdown(p)
-    minutes = max(1, round(len(body_html.split()) / 200))
+    meta, body_html, toc = render_markdown(p)
+    minutes = max(1, round(len(re.sub(r"<[^>]+>", " ", body_html).split()) / 200))
     posts.append(
         {
             "title": meta.get("title", slug.replace("-", " ").title()),
@@ -134,6 +176,7 @@ for p in sorted((SRC / "content" / "posts").glob("*.md")):
             "slug": slug,
             "minutes": minutes,
             "html": body_html,
+            "toc": toc,
         }
     )
 posts.sort(key=lambda x: x["date"], reverse=True)
@@ -150,9 +193,9 @@ for post in posts:
     subtitle = "" if is_opening(post["description"], post["html"]) else post["description"]
     others = [p for p in posts if p is not post][:3]
     body = tpl("post.html").safe_substitute(
-        post_title=html.escape(post["title"]),
-        subtitle=f'<p class="subtitle">{html.escape(subtitle)}</p>' if subtitle else "",
-        byline=byline(post), content=post["html"], root="",
+        post_title=headline(post["title"]),
+        subtitle=f'<p class="subtitle">{text(subtitle)}</p>' if subtitle else "",
+        byline=byline(post), toc=post["toc"], content=post["html"], root="",
         more="\n".join(post_card(p) for p in others),
     )
     full_title = f"{post['title']} — {SITE['site_title']}"
@@ -165,7 +208,7 @@ for p in posts:
     by_year.setdefault(p["date"][:4], []).append(p)
 
 blog_sections = [
-    f'<section class="group"><h2>{year}</h2>\n{chr(10).join(post_card(p) for p in by_year[year])}\n</section>'
+    f'<section class="row"><h2 class="rail">{year}</h2>\n<div>{chr(10).join(post_card(p) for p in by_year[year])}</div>\n</section>'
     for year in sorted(by_year, reverse=True)
 ]
 blog_body = tpl("blog.html").substitute(archive="\n".join(blog_sections))
@@ -194,7 +237,7 @@ research_body = tpl("research.html").substitute(sections="\n".join(
 )
 
 # ---- about -----------------------------------------------------------------
-_, about_html = render_markdown(SRC / "content" / "about.md")
+_, about_html, _ = render_markdown(SRC / "content" / "about.md")
 about_body = tpl("about.html").safe_substitute(
     root="",
     content=about_html,
@@ -235,6 +278,6 @@ atom = f"""<?xml version="1.0" encoding="utf-8"?>
 shutil.copy(SRC / "style.css", ROOT / "assets" / "style.css")
 shutil.copy(SRC / "theme.js", ROOT / "assets" / "theme.js")
 shutil.copy(SRC / "window-level.js", ROOT / "assets" / "window-level.js")
-shutil.copy(SRC / "share.js", ROOT / "assets" / "share.js")
+shutil.copy(SRC / "post.js", ROOT / "assets" / "post.js")
 
 print(f"built {len(posts)} posts -> {ROOT}")

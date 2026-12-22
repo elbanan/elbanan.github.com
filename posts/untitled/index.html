@@ -7,7 +7,7 @@
 <meta name="description" content="My home AI assistant has a thinking budget problem, and it&#x27;s the interesting kind of problem to have.">
 <script src="/assets/theme.js"></script>
 <link rel="preload" href="/assets/fonts/inter.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="stylesheet" href="/assets/style.css?v=6794fba0e6d4">
+<link rel="stylesheet" href="/assets/style.css?v=cd1d11a75ba7">
 <link rel="alternate" type="application/atom+xml" href="/atom.xml" title="Mohamed Elbanan, MD, CIIP">
 <link rel="icon" type="image/png" sizes="32x32" href="/assets/img/favicon/favicon-32x32.png">
 <link rel="apple-touch-icon" href="/assets/img/favicon/apple-touch-icon.png">
@@ -28,12 +28,12 @@
   </nav>
 </header>
 <main id="main">
-<article class="page">
+<article class="post">
   <header class="post-head">
     <h1>How hard should my AI think?</h1>
     
     <div class="post-byline">
-      <img src="/assets/img/elbananmd.jpg" width="40" height="40" alt="">
+      <img src="/assets/img/elbananmd.jpg" width="44" height="44" alt="">
       <div>
         <a href="/about/">Mohamed Elbanan, MD</a>
         <p class="meta"><time datetime="2026-12-18">December 18, 2026</time><span>6 min read</span></p>
@@ -41,23 +41,25 @@
       <button type="button" class="share" data-share hidden>Share</button>
     </div>
   </header>
-  <div class="prose">
+  <div class="row">
+    <div class="rail"><nav class="toc" aria-label="On this page"><ol><li><a href="#the-obvious-solution">The obvious solution</a></li><li><a href="#the-model">The model</a></li><li><a href="#the-asset">The asset</a></li><li><a href="#two-predictions-one-model">Two predictions, one model</a></li><li><a href="#first-numbers">First numbers</a></li><li><a href="#status">Status</a></li></ol></nav></div>
+    <div class="prose">
 <p>My home AI assistant has a thinking budget problem, and it&rsquo;s the interesting kind of problem to have.</p>
 <p>The setup, briefly: I run my own LLM stack at home — a number of Nvidia-DGX spark machines that power an assistant that reads my email, tracks my calendar, and generally knows where everything is. It works. Most of the time it works well.</p>
 <p>The annoyance is that it treats every almost message the same, which is largely due to the manual level of reasoning that I have to select. Ask it to reschedule an appointment and it spins up the full reasoning pipeline, the same one it uses for a multi-constraint PACS integration question. Meanwhile, the reverse also happens: a genuinely complex architecture question gets a shallow pass because the router heuristics guessed low. One knob, badly tuned, for everything.</p>
 <p>Anyone who has watched a model spend thirty seconds producing a beautiful answer to &ldquo;what&rsquo;s on my calendar today?&rdquo; knows the feeling. Correct. Unhurried. Unnecessary.</p>
 <hr>
-<h2>The obvious solution</h2>
+<h2 id="the-obvious-solution">The obvious solution</h2>
 <p>There is now a small genre of &ldquo;prompt complexity routers&rdquo; — tiny classifier models that read your incoming message and decide how much reasoning budget it deserves. The interesting one I found is <code>s1d1-router</code>: a 307M-parameter encoder, one pass, out comes a complexity score from 0.01 to 1.00. Exactly the right shape of solution.</p>
 <p>I almost deployed it. Reading the evaluation saved me from a week of confusion, because the authors&rsquo; own results contain a quiet embarrassment: on their benchmark, the highest complexity tier — the one you&rsquo;d map to &ldquo;think as hard as possible&rdquo; — is essentially never predicted. The top of their scale was too rare in the training data for the model to learn it. The router agrees with ground truth impressively until you look at the tier you care about most.</p>
 <p>It also trains and evaluates on first messages only. My assistant&rsquo;s traffic is mostly follow-ups — &ldquo;ok, do the same for the other file&rdquo; — where the difficulty lives in context the model never sees.</p>
 <p>Fine. The concept is right and the artifact isn&rsquo;t. Which raises a fun question: what do you do when the tool you want doesn&rsquo;t exist and you have a very specific asset — a year of your own conversation logs?</p>
 <p>Of course, finetune a model for that particular narrow task.</p>
 <hr>
-<h2>The model</h2>
-<p><img alt="models options" src="/assets/img/untitled/models-options.png"></p>
+<h2 id="the-model">The model</h2>
+<figure><img alt="models options" src="/assets/img/untitled/models-options.png"></figure>
 <p>I cam across different small language models that can adapted for this task. I decided to go with <strong>ModernBERT-base</strong>, 149 million parameters, two heads on the pooled output — one regression for the complexity score, one sigmoid for the tool bit. It trains in minutes on leftover GPU and serves as int8 ONNX on CPU in single-digit milliseconds, which is the entire point. The router&rsquo;s budget to insert itself into every single message is maybe ten milliseconds. A model that takes 200 ms to save you 2 seconds has confused itself with the product.</p>
-<h2>The asset</h2>
+<h2 id="the-asset">The asset</h2>
 <p>My assistant logs everything for continuity. It remembers that Tuesday&rsquo;s question about MRN lookup ranges was the third iteration of the same problem. As of today, the database is 4.5 GB and utterly boring: timestamps, tool calls, token counts, the full text of every message either direction.</p>
 <p>It turns out that&rsquo;s a machine learning dataset. Concretely:</p>
 <ul>
@@ -66,33 +68,35 @@
 <li>121,000 logged tool calls, which quietly solve a labeling problem I&rsquo;ll describe in a second</li>
 </ul>
 <p>This distills to 87 MB: a 24 MB training file and a 63 MB sidecar holding conversation context for labeling. 12,563 turns survive the filters. Median input is 1.9 KB. The 4.5 GB becomes 87 MB because a training corpus wants the signal, not the receipts.</p>
-<p><img alt="dataset" src="/assets/img/untitled/dataset.png"></p>
+<figure><img alt="dataset" src="/assets/img/untitled/dataset.png"></figure>
 <hr>
-<h2>Two predictions, one model</h2>
+<h2 id="two-predictions-one-model">Two predictions, one model</h2>
 <p>The router does exactly two things, and the split matters.</p>
 <p><strong>First: will this turn need tools?</strong> &ldquo;What&rsquo;s on my calendar&rdquo; and &ldquo;query the PACS audit log&rdquo; both need tools; &ldquo;explain how MR machine works&rdquo; doesn&rsquo;t. For this, the ground truth is free — it&rsquo;s already in the logs. Every historical turn knows whether tools were fired after it. 37.6% of turns used one, which is a healthy class balance, which is the most boring sentence in this post and I&rsquo;m proud of it.</p>
 <p><strong>Second: how hard should the reasoning be?</strong> No / low / medium / high / max. And here&rsquo;s where it gets interesting, in the way that eats weeks.</p>
 <p>What is the ground truth for &ldquo;how hard should the model have thought about this&rdquo;? The lazy answer is: whatever level was actually used. But that&rsquo;s circular — the historical level came from the same heuristic roulette we&rsquo;re trying to replace. Train on it and you&rsquo;ve built a model that faithfully imitates the thing you don&rsquo;t like.</p>
 <p>The answer I landed on: a judge. A strong LLM, a written rubric with operational anchors — <em>could a template with one slot answer this correctly? then it&rsquo;s &ldquo;low&rdquo;</em> — labeling all 12.5K turns with the full conversation in view and, crucially, blind to which level was historically used. Blind, because judges anchor shamelessly on the answer when you show it to them.</p>
-<h2>First numbers</h2>
+<h2 id="first-numbers">First numbers</h2>
 <p>During the calibration run, the judge labeled fifty turns sampled straight from the corpus &mdash; rubric in hand, a written rationale attached to every label, blind to whatever level was historically used. Fifty is nothing. It is also enough for two findings, one of which is amusing.</p>
 <p>The distribution is bottom-heavy, exactly as the imbalance note predicted. A third of my messages need no reasoning at all &mdash; not <em>minimal</em>, none: acknowledgments, confirmations, &ldquo;yes, ship it.&rdquo; Every one of those is a free win for a router allowed to say <em>don&rsquo;t think</em>. Then low 16%, medium 30%, high 20%.</p>
-<p><img alt="calibration" src="/assets/img/untitled/calibration.png"></p>
+<figure><img alt="calibration" src="/assets/img/untitled/calibration.png"></figure>
 <p>The amusing one is the last band. Max: zero. Not once in fifty draws &mdash; the same quiet finding I flagged in the inital router, the expert tier nobody predicts. The difference is that these labels are handmade, so the cause is inspectable instead of mysterious: my rubric reserves &ldquo;max&rdquo; for multi-system, hours-long slogs with real stakes, and my logged life apparently contains fewer of those than my rubric does. Either the traffic genuinely has no max tier, or the top band is gated too strict and a router trained on this data would inherit a vocabulary missing its loudest word. A proposed solution that I am thinking of is including the subset of messages in which I intentionally chose max reasoning to fill that gap.</p>
 <hr>
-<h2>Status</h2>
+<h2 id="status">Status</h2>
 <p>Corpus built and verified. Rubric stress-tested on fifty labels; the 12,563-turn judged run is next, then the tool predictor, which needs no judge at all &mdash; the logs already answered that question. The humbling arithmetic, before anyone asks: a router saving tokens on an efficient local model is a quality-of-life optimization, not an infrastructure transformation. The win is fewer sluggish over-thought replies and, more interestingly, a dataset that tells me how I actually use the thing.</p>
 <p>That data I&rsquo;ll have soon. Next part when the router earns its keep — or doesn&rsquo;t. Both results go up here; negative results from home labs are half the literature that never gets written.</p>
 <p>&mdash; Mo</p>
+    </div>
   </div>
 </article>
-<section class="page group" aria-label="More writing">
-  <h2>More writing</h2>
-<article class="card"><h3><a href="/posts/untitled-2/">Same Model, Different Environments - An experiment in AI agent autonomy, resourcefulness, and the role of the agent harness.</a></h3><p class="summary">I&#x27;ve been working for some time on a personal AI project called Artemis.</p><p class="meta"><time datetime="2026-12-22">December 22, 2026</time><span>18 min read</span></p></article>
+<section class="row more-writing">
+  <h2 class="rail">More writing</h2>
+  <div>
+<article class="card"><h3><a href="/posts/untitled-2/">Same Model, Different Environments<span class="dash"> - </span><span class="second">An experiment in AI agent autonomy, resourcefulness, and the role of the agent harness.</span></a></h3><p class="summary">I’ve been working for some time on a personal AI project called Artemis.</p><p class="meta"><time datetime="2026-12-22">December 22, 2026</time><span>17 min read</span></p></article>
 <article class="card"><h3><a href="/posts/new-coordinates/">New coordinates</a></h3><p class="summary">A relaunch, and what this space is for.</p><p class="meta"><time datetime="2026-12-17">December 17, 2026</time><span>1 min read</span></p></article>
-  <p class="more"><a href="/blog/">All writing</a></p>
+  </div>
 </section>
-<script src="/assets/share.js" defer></script>
+<script src="/assets/post.js" defer></script>
 
 </main>
 <footer class="site-footer">

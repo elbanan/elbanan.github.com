@@ -1,9 +1,9 @@
-<article class="page">
+<article class="post">
   <header class="post-head">
     <h1>$post_title</h1>
     $subtitle
     <div class="post-byline">
-      <img src="$root/assets/img/elbananmd.jpg" width="40" height="40" alt="">
+      <img src="$root/assets/img/elbananmd.jpg" width="44" height="44" alt="">
       <div>
         <a href="$root/about/">Mohamed Elbanan, MD</a>
         $byline
@@ -11,13 +11,17 @@
       <button type="button" class="share" data-share hidden>Share</button>
     </div>
   </header>
-  <div class="prose">
+  <div class="row">
+    <div class="rail">$toc</div>
+    <div class="prose">
 $content
+    </div>
   </div>
 </article>
-<section class="page group" aria-label="More writing">
-  <h2>More writing</h2>
+<section class="row more-writing">
+  <h2 class="rail">More writing</h2>
+  <div>
 $more
-  <p class="more"><a href="$root/blog/">All writing</a></p>
+  </div>
 </section>
-<script src="$root/assets/share.js" defer></script>
+<script src="$root/assets/post.js" defer></script>
