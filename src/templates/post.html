@@ -1,10 +1,30 @@
-<article>
-  <header class="row row-title">
-    <p class="row-label"><time datetime="$iso_date">$date</time><br>$minutes min read</p>
-    <h1 class="post-title">$post_title</h1>
+<article class="page">
+  <header class="post-head">
+    <h1>$post_title</h1>
+    $subtitle
+    <div class="post-byline">
+      <img src="$root/assets/img/elbananmd.jpg" width="40" height="40" alt="">
+      <div>
+        <a href="$root/about/">Mohamed Elbanan, MD</a>
+        $byline
+      </div>
+      <button type="button" class="share" data-share hidden>Share</button>
+    </div>
   </header>
-  <div class="row row-text"><div class="row-body prose">
+  <div class="prose">
 $content
-  </div></div>
+  </div>
+  <footer class="post-foot">
+    <p>Thanks for reading. New posts go out by RSS.</p>
+    <p class="post-foot-actions">
+      <a class="button" href="$root/atom.xml">Follow by RSS</a>
+      <button type="button" class="share" data-share hidden>Share</button>
+    </p>
+  </footer>
 </article>
-<nav class="row" aria-label="More writing"><p class="row-body"><a href="$root/blog/">All writing</a></p></nav>
+<section class="page group" aria-label="More writing">
+  <h2>More writing</h2>
+$more
+  <p class="more"><a href="$root/blog/">All writing</a></p>
+</section>
+<script src="$root/assets/share.js" defer></script>

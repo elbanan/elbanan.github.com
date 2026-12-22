@@ -6,6 +6,7 @@ root, ready for GitHub Pages. Zero deps beyond markdown + pyyaml.
 """
 import hashlib
 import html
+import re
 import shutil
 import string
 from datetime import datetime, timezone
@@ -29,7 +30,7 @@ def tpl(name: str) -> string.Template:
     return string.Template((SRC / "templates" / name).read_text())
 
 
-NAV = [("Writing", "/blog/"), ("Research", "/research/"), ("About", "/about/")]
+NAV = [("Home", "/"), ("Writing", "/blog/"), ("Research", "/research/"), ("About", "/about/")]
 
 
 def page(title: str, description: str, content: str, root: str = "", section: str = "") -> str:
@@ -51,10 +52,10 @@ def page(title: str, description: str, content: str, root: str = "", section: st
 
 
 def row(label: str, items: list[str]) -> str:
-    """A labelled section: heading on the left, a list of entries on the right."""
+    """A headed list of entries."""
     return (
-        f'<section class="row"><h2 class="row-label">{html.escape(label)}</h2>\n'
-        f'<ul class="row-body entries">\n{chr(10).join(items)}\n</ul></section>'
+        f'<section class="group"><h2>{html.escape(label)}</h2>\n'
+        f'<ul class="entries">\n{chr(10).join(items)}\n</ul></section>'
     )
 
 
@@ -68,9 +69,34 @@ def entry(title: str, meta: str = "", url: str = "", text: str = "", kind: str =
     return f'<li class="entry{" " + kind if kind else ""}"><h3>{heading}</h3>{body}{note}</li>'
 
 
-def post_entry(p: dict) -> str:
-    when = f'<time datetime="{p["date"]}">{p["date_human"]}</time>'
-    return entry(p["title"], when, f'/posts/{p["slug"]}/', p["description"], "entry-post")
+def byline(p: dict) -> str:
+    return (
+        f'<p class="meta"><time datetime="{p["date"]}">{p["date_human"]}</time>'
+        f'<span>{p["minutes"]} min read</span></p>'
+    )
+
+
+def post_card(p: dict, kind: str = "card") -> str:
+    """A post in a list: words on one side, its first image (if any) on the other."""
+    url = f'/posts/{html.escape(p["slug"])}/'
+    picture = (
+        f'<a class="thumb" href="{url}" tabindex="-1" aria-hidden="true">'
+        f'<img src="{html.escape(p["image"])}" alt=""{"" if kind == "feature" else " loading=" + chr(34) + "lazy" + chr(34)}></a>'
+        if p["image"] else ""
+    )
+    summary = f'<p class="summary">{html.escape(p["description"])}</p>' if p["description"] else ""
+    level = "h2" if kind == "feature" else "h3"
+    return (
+        f'<article class="{kind}{"" if picture else " no-thumb"}">{picture}<div>'
+        f'<{level}><a href="{url}">{html.escape(p["title"])}</a></{level}>{summary}{byline(p)}</div></article>'
+    )
+
+
+def is_opening(description: str, body_html: str) -> bool:
+    """True when the description just repeats how the post begins."""
+    def plain(text: str) -> str:
+        return re.sub(r"[^a-z0-9]", "", html.unescape(re.sub(r"<[^>]+>", "", text)).lower())
+    return plain(body_html).startswith(plain(description))
 
 
 def paper_entry(p: dict) -> str:
@@ -115,6 +141,7 @@ for p in sorted((SRC / "content" / "posts").glob("*.md")):
             "slug": slug,
             "minutes": minutes,
             "html": body_html,
+            "image": (re.search(r'<img[^>]*\ssrc="([^"]+)"', body_html) or [None, ""])[1],
         }
     )
 posts.sort(key=lambda x: x["date"], reverse=True)
@@ -128,10 +155,13 @@ for old in (ROOT / "posts").glob("*/"):
 for post in posts:
     d = ROOT / "posts" / post["slug"]
     d.mkdir(parents=True, exist_ok=True)
+    subtitle = "" if is_opening(post["description"], post["html"]) else post["description"]
+    others = [p for p in posts if p is not post][:3]
     body = tpl("post.html").safe_substitute(
         post_title=html.escape(post["title"]),
-        date=post["date_human"], iso_date=post["date"], minutes=post["minutes"],
-        content=post["html"], root="",
+        subtitle=f'<p class="subtitle">{html.escape(subtitle)}</p>' if subtitle else "",
+        byline=byline(post), content=post["html"], root="",
+        more="\n".join(post_card(p) for p in others),
     )
     full_title = f"{post['title']} — {SITE['site_title']}"
     desc = post["description"] or SITE["description"]
@@ -143,7 +173,8 @@ for p in posts:
     by_year.setdefault(p["date"][:4], []).append(p)
 
 blog_sections = [
-    row(year, [post_entry(p) for p in by_year[year]]) for year in sorted(by_year, reverse=True)
+    f'<section class="group"><h2>{year}</h2>\n{chr(10).join(post_card(p) for p in by_year[year])}\n</section>'
+    for year in sorted(by_year, reverse=True)
 ]
 blog_body = tpl("blog.html").substitute(archive="\n".join(blog_sections))
 (ROOT / "blog").mkdir(exist_ok=True)
@@ -153,14 +184,16 @@ blog_body = tpl("blog.html").substitute(archive="\n".join(blog_sections))
 
 # ---- home ------------------------------------------------------------------
 home_body = tpl("home.html").safe_substitute(
-    posts_home="\n".join(post_entry(p) for p in posts[:5]),
+    feature="\n".join(post_card(p, "feature") for p in posts[:1]),
+    posts_home="\n".join(post_card(p) for p in posts[1:8]),
     papers_home="\n".join(
-        paper_entry(p) for group in PAPERS for p in group["papers"] if p.get("selected")
+        entry(p["title"], f'<cite>{html.escape(p["venue"])}</cite>, {p["year"]}', p.get("url", ""))
+        for group in PAPERS for p in group["papers"] if p.get("selected")
     ),
     root="",
 )
 (ROOT / "index.html").write_text(
-    page(SITE["site_title"], SITE["description"], home_body)
+    page(SITE["site_title"], SITE["description"], home_body, section="/")
 )
 
 # ---- research --------------------------------------------------------------
@@ -176,8 +209,8 @@ research_body = tpl("research.html").substitute(sections="\n".join(
 
 # ---- about -----------------------------------------------------------------
 _, about_html = render_markdown(SRC / "content" / "about.md")
-about_body = tpl("page.html").safe_substitute(
-    page_title="About",
+about_body = tpl("about.html").safe_substitute(
+    root="",
     content=about_html,
     sections="\n".join(
         row(group["heading"], [entry(name, html.escape(note)) for name, note in group["items"]])
@@ -216,5 +249,6 @@ atom = f"""<?xml version="1.0" encoding="utf-8"?>
 shutil.copy(SRC / "style.css", ROOT / "assets" / "style.css")
 shutil.copy(SRC / "theme.js", ROOT / "assets" / "theme.js")
 shutil.copy(SRC / "window-level.js", ROOT / "assets" / "window-level.js")
+shutil.copy(SRC / "share.js", ROOT / "assets" / "share.js")
 
 print(f"built {len(posts)} posts -> {ROOT}")

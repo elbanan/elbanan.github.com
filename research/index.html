@@ -7,7 +7,8 @@
 <meta name="description" content="Publications and open-source software by Mohamed Elbanan, MD, CIIP">
 <script src="/assets/theme.js"></script>
 <link rel="preload" href="/assets/fonts/atkinson-next.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="stylesheet" href="/assets/style.css?v=e22ce9803cba">
+<link rel="preload" href="/assets/fonts/spectral-400-normal.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="/assets/style.css?v=27d203db6cdc">
 <link rel="alternate" type="application/atom+xml" href="/atom.xml" title="Mohamed Elbanan, MD, CIIP">
 <link rel="icon" type="image/png" sizes="32x32" href="/assets/img/favicon/favicon-32x32.png">
 <link rel="apple-touch-icon" href="/assets/img/favicon/apple-touch-icon.png">
@@ -18,48 +19,53 @@
 <body>
 <a class="skip" href="#main">Skip to content</a>
 <header class="site-header">
+  <a class="site-logo" href="/" tabindex="-1" aria-hidden="true"><img src="/assets/img/elbananmd.jpg" width="40" height="40" alt=""></a>
   <a class="site-name" href="/">Mohamed Elbanan, MD</a>
+  <div class="site-actions">
+    <button type="button" class="theme-toggle" data-theme-toggle hidden></button>
+    <a class="button" href="/atom.xml">Follow by RSS</a>
+  </div>
   <nav class="site-nav" aria-label="Main">
+    <a href="/">Home</a>
     <a href="/blog/">Writing</a>
     <a href="/research/" aria-current="page">Research</a>
     <a href="/about/">About</a>
-    <button type="button" class="theme-toggle" data-theme-toggle hidden></button>
   </nav>
 </header>
 <main id="main">
-<header class="row row-title">
-  <div class="row-body">
+<div class="page">
+  <header class="page-head">
     <h1>Research</h1>
-    <p class="lede">I work on large language models for radiology, deep learning, radiomics, and imaging genomics, and on getting those tools into daily clinical use.</p>
-  </div>
-</header>
-<section class="row"><h2 class="row-label">Software</h2>
-<ul class="row-body entries">
+    <p class="subtitle">I work on large language models for radiology, deep learning, radiomics, and imaging genomics, and on getting those tools into daily clinical use.</p>
+  </header>
+<section class="group"><h2>Software</h2>
+<ul class="entries">
 <li class="entry"><h3><a href="https://github.com/radtorch/radtorch">RADTorch</a></h3><p>RADTorch, the radiology machine learning toolkit. On PyPI, with full docs.</p></li>
 <li class="entry"><h3><a href="https://github.com/elbanan/siwa">siwa</a></h3><p>Local-first workspace for data curation and model evaluation. No cloud required.</p></li>
 </ul></section>
-<section class="row"><h2 class="row-label">AI in radiology</h2>
-<ul class="row-body entries">
+<section class="group"><h2>AI in radiology</h2>
+<ul class="entries">
 <li class="entry"><h3><a href="https://doi.org/10.1148/radiol.242167">Large-Scale Evaluation of Machine Learning Models in Identifying Follow-Up Recommendations in Radiology Reports</a></h3><p class="meta"><cite>Radiology</cite>, 2025</p></li>
 <li class="entry"><h3>Evaluating Large Language Models for Context-Aware Summarization of Emergency Department Notes for Radiologic Interpretation</h3><p class="meta"><cite>RSNA Annual Meeting</cite>, 2025</p></li>
 <li class="entry"><h3><a href="https://doi.org/10.1007/978-3-031-45746-3_14">Artificial Intelligence in Trauma Imaging</a></h3><p class="meta"><cite>Trauma Computed Tomography</cite>, 2023. First author.</p></li>
 <li class="entry"><h3><a href="https://doi.org/10.1097/RCT.0000000000001247">Artificial Intelligence in Diagnostic Radiology: Where Do We Stand, Challenges, and Opportunities</a></h3><p class="meta"><cite>Journal of Computer Assisted Tomography</cite>, 2022</p></li>
 </ul></section>
-<section class="row"><h2 class="row-label">Radiomics and quantitative imaging</h2>
-<ul class="row-body entries">
+<section class="group"><h2>Radiomics and quantitative imaging</h2>
+<ul class="entries">
 <li class="entry"><h3><a href="https://doi.org/10.1038/s41598-023-34439-7">Predicting Tumor Recurrence on Baseline MR Imaging in Patients With Early-Stage Hepatocellular Carcinoma Using Deep Machine Learning</a></h3><p class="meta"><cite>Scientific Reports</cite>, 2023</p></li>
 <li class="entry"><h3><a href="https://doi.org/10.2214/AJR.22.27695">Radiomics in Abdominopelvic Solid-Organ Oncologic Imaging: Current Status</a></h3><p class="meta"><cite>American Journal of Roentgenology</cite>, 2022. Co-first author.</p></li>
 <li class="entry"><h3><a href="https://doi.org/10.1038/srep29864">Dynamic Contrast-Enhanced MRI Detects Acute Radiotherapy-Induced Alterations in Mandibular Microvasculature</a></h3><p class="meta"><cite>Scientific Reports</cite>, 2016</p></li>
 </ul></section>
-<section class="row"><h2 class="row-label">Body imaging</h2>
-<ul class="row-body entries">
+<section class="group"><h2>Body imaging</h2>
+<ul class="entries">
 <li class="entry"><h3><a href="https://doi.org/10.1007/s00261-019-02215-9">Adrenal Cortical Adenoma: Current Update, Imaging Features, Atypical Findings, and Mimics</a></h3><p class="meta"><cite>Abdominal Radiology</cite>, 2020. First author.</p></li>
 </ul></section>
-<section class="row"><h2 class="row-label">Imaging genomics</h2>
-<ul class="row-body entries">
+<section class="group"><h2>Imaging genomics</h2>
+<ul class="entries">
 <li class="entry"><h3><a href="https://doi.org/10.1097/PPO.0000000000000120">Imaging Genomics in Gliomas</a></h3><p class="meta"><cite>The Cancer Journal</cite>, 2015</p></li>
 <li class="entry"><h3><a href="https://doi.org/10.1016/j.nic.2014.09.010">Imaging Genomics of Glioblastoma: State of the Art Bridge Between Genomics and Neuroradiology</a></h3><p class="meta"><cite>Neuroimaging Clinics of North America</cite>, 2015. First author.</p></li>
 </ul></section>
+</div>
 
 </main>
 <footer class="site-footer">
