@@ -29,6 +29,14 @@
       year: 2022
       url: https://doi.org/10.2214/AJR.22.27695
       role: Co-first author
+    - title: Proof-of-Concept Use of Machine Learning to Predict Tumor Recurrence of Early-Stage Hepatocellular Carcinoma Before Therapy
+      venue: Transplantation
+      year: 2020
+      url: https://doi.org/10.1097/01.tp.0000698472.65040.1e
+    - title: Proof-of-Concept Use of Machine Learning to Predict Tumor Recurrence of Early-Stage Hepatocellular Carcinoma Before Therapy
+      venue: Journal of Hepatology
+      year: 2020
+      url: https://doi.org/10.1016/s0168-8278(20)30775-3
     - title: "Dynamic Contrast-Enhanced MRI Detects Acute Radiotherapy-Induced Alterations in Mandibular Microvasculature"
       venue: Scientific Reports
       year: 2016
@@ -36,11 +44,50 @@
 
 - topic: Body imaging
   papers:
+    - title: Pearls and Pitfalls in the Imaging of Blunt Bowel and Mesenteric Injury
+      venue: Abdominal Radiology
+      year: 2026
+      url: https://doi.org/10.1007/s00261-026-05633-8
+    - title: A Primer on the Imaging Approach to Acute Gastrointestinal Bleeding
+      venue: Abdominal Radiology
+      year: 2026
+      url: https://doi.org/10.1007/s00261-026-05610-1
+    - title: "Magnetic Resonance Urography (MRU): Technique Mastery and Illustrative Case Reviews"
+      venue: Abdominal Radiology
+      year: 2026
+      url: https://doi.org/10.1007/s00261-025-05109-1
+    - title: A Prospective Phase II Study of Safety and Efficacy of Sorafenib Followed by Y90 Glass Microspheres for Patients with Advanced or Metastatic Hepatocellular Carcinoma
+      venue: Journal of Hepatocellular Carcinoma
+      year: 2021
+      url: https://doi.org/10.2147/jhc.s318865
+    - title: Thermal Ablation Alone vs Thermal Ablation Combined with Transarterial Chemoembolization for Patients with Small (< 3 cm) Hepatocellular Carcinoma
+      venue: Clinical Imaging
+      year: 2021
+      url: https://doi.org/10.1016/j.clinimag.2021.01.043
     - title: "Adrenal Cortical Adenoma: Current Update, Imaging Features, Atypical Findings, and Mimics"
       venue: Abdominal Radiology
       year: 2020
       url: https://doi.org/10.1007/s00261-019-02215-9
       role: First author
+    - title: Preresection Radiologic Assessment and Imaging Features of 156 Pathologically Proven Adrenal Adenomas
+      venue: Journal of Computer Assisted Tomography
+      year: 2020
+      url: https://doi.org/10.1097/RCT.0000000000001018
+    - title: Understanding Idiopathic Spinal Cord Herniation – A Comprehensive Review of Imaging and Literature
+      venue: Journal of Clinical Imaging Science
+      year: 2019
+      url: https://doi.org/10.25259/jcis-25-2019
+    - title: "Systemic Therapy for Unresectable, Mixed Hepatocellular-Cholangiocarcinoma: Treatment of a Rare Malignancy"
+      venue: Journal of Gastrointestinal Oncology
+      year: 2017
+      url: https://doi.org/10.21037/jgo.2017.03.03
+    - title: "Atypical Adrenal Adenomas: A Radiological and Pathological Study of 159 Cases"
+      venue: Laboratory Investigation
+      year: 2017
+    - title: Impact of Sorafenib Treatment on Portal Hypertension in Hepatocellular Carcinoma Patients
+      venue: Journal of Clinical Oncology
+      year: 2016
+      url: https://doi.org/10.1200/jco.2016.34.15_suppl.e15637
 
 - topic: Imaging genomics
   papers:
@@ -53,3 +100,22 @@
       year: 2015
       url: https://doi.org/10.1016/j.nic.2014.09.010
       role: First author
+    - title: "Imaging Genomics of Glioblastoma: Biology, Biomarkers, and Breakthroughs"
+      venue: Topics in Magnetic Resonance Imaging
+      year: 2015
+      url: https://doi.org/10.1097/RMR.0000000000000052
+
+- topic: Endocrine and thyroid
+  papers:
+    - title: Recurrent Orbital Metastases in Follicular Variant Papillary Thyroid Carcinoma After Recombinant Human Thyrotropin
+      venue: JCEM Case Reports
+      year: 2026
+      url: https://doi.org/10.1210/jcemcr/luaf320
+    - title: Sarcoidosis-Induced Hypercalcemia in a Patient With Multiple Endocrine Neoplasia Type 2A (MEN2A) Syndrome Harboring the C609Y REarranged During Transfection (RET) Mutation
+      venue: AACE Endocrinology and Diabetes
+      year: 2026
+      url: https://doi.org/10.1016/j.aed.2026.01.012
+    - title: Targeted Therapy in Advanced Thyroid Cancer to Resensitize Tumors to Radioactive Iodine
+      venue: The Journal of Clinical Endocrinology & Metabolism
+      year: 2018
+      url: https://doi.org/10.1210/jc.2018-00612
