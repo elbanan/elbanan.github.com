@@ -1,6 +1,6 @@
 ---
 title: "Building Artemis: one year in"
-date: 2026-12-22
+date: 2026-12-20
 description: In December 2025 I installed a coding agent on my machine. Like a lot of people, I just wanted help writing code faster.
 ---
 
