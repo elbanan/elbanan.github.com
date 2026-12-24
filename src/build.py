@@ -160,12 +160,22 @@ ABOUT = yaml.safe_load((SRC / "about.yaml").read_text())
 # ---- posts -----------------------------------------------------------------
 posts = []
 for p in sorted((SRC / "content" / "posts").glob("*.md")):
-    date_str, _, rest = p.stem.partition("-")
     # stem like 2026-12-17-new-coordinates
     parts = p.stem.split("-", 3)
-    date = f"{parts[0]}-{parts[1]}-{parts[2]}"
     slug = parts[3] if len(parts) > 3 else parts[-1]
     meta, body_html, toc = render_markdown(p)
+    # Frontmatter `date:` wins when present and valid; filename prefix is the fallback.
+    raw = meta.get("date")
+    if hasattr(raw, "strftime"):
+        date = raw.strftime("%Y-%m-%d")
+    elif raw:
+        date = str(raw).strip()
+    else:
+        date = f"{parts[0]}-{parts[1]}-{parts[2]}"
+    try:
+        datetime.strptime(date, "%Y-%m-%d")
+    except ValueError:
+        date = f"{parts[0]}-{parts[1]}-{parts[2]}"
     minutes = max(1, round(len(re.sub(r"<[^>]+>", " ", body_html).split()) / 200))
     posts.append(
         {
