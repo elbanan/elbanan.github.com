@@ -1,0 +1,98 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Building Artemis: one year in — Mohamed Elbanan, MD, CIIP</title>
+<meta name="description" content="In December 2025 I installed a coding agent on my machine. Like a lot of people, I just wanted help writing code faster.">
+<script src="/assets/theme.js"></script>
+<link rel="preload" href="/assets/fonts/inter.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="/assets/style.css?v=cd1d11a75ba7">
+<link rel="alternate" type="application/atom+xml" href="/atom.xml" title="Mohamed Elbanan, MD, CIIP">
+<link rel="icon" type="image/png" sizes="32x32" href="/assets/img/favicon/favicon-32x32.png">
+<link rel="apple-touch-icon" href="/assets/img/favicon/apple-touch-icon.png">
+<meta property="og:title" content="Building Artemis: one year in — Mohamed Elbanan, MD, CIIP">
+<meta property="og:description" content="In December 2025 I installed a coding agent on my machine. Like a lot of people, I just wanted help writing code faster.">
+<meta property="og:type" content="website">
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+<header class="site-header">
+  <a class="site-name" href="/">Mohamed Elbanan, MD</a>
+  <button type="button" class="theme-toggle" data-theme-toggle hidden></button>
+  <nav class="site-nav" aria-label="Main">
+    <a href="/">Home</a>
+    <a href="/blog/" aria-current="page">Writing</a>
+    <a href="/research/">Research</a>
+    <a href="/about/">About</a>
+  </nav>
+</header>
+<main id="main">
+<article class="post">
+  <header class="post-head">
+    <h1>Building Artemis: one year in</h1>
+    
+    <div class="post-byline">
+      <img src="/assets/img/elbananmd.jpg" width="44" height="44" alt="">
+      <div>
+        <a href="/about/">Mohamed Elbanan, MD</a>
+        <p class="meta"><time datetime="2026-12-22">December 22, 2026</time><span>3 min read</span></p>
+      </div>
+      <button type="button" class="share" data-share hidden>Share</button>
+    </div>
+  </header>
+  <div class="row">
+    <div class="rail"><nav class="toc" aria-label="On this page"><ol><li><a href="#what-artemis-is">What Artemis is</a></li><li><a href="#things-i-learned-the-hard-way">Things I learned the hard way</a></li><li><a href="#where-it-stands">Where it stands</a></li></ol></nav></div>
+    <div class="prose">
+<p>In December 2025 I installed a coding agent on my machine. Like a lot of people, I just wanted help writing code faster.</p>
+<p>I did not expect it to turn into a year-long project.</p>
+<p>The timing had a lot to do with it. In the months that followed, the open source models exploded. DeepSeek, Qwen, GLM, Kimi, a new release every few weeks, all free to download and run locally. For years the good models were something you rented access to. Suddenly you could just have them. I am a radiologist working in informatics, so I had the hardware and I had the excuse. The question for me stopped being what these models can do, and became what happens if one of them never forgets, never resets, and just shows up for work every day.</p>
+<p>So I started building. Not an app. An assistant that lives here.</p>
+<h2 id="what-artemis-is">What Artemis is</h2>
+<p>Artemis is a persistent AI assistant that runs on my own hardware. It has a home directory, long term memory, access to my calendar and email, automations, and a written sense of who it is. The model behind her has been swapped several times already, because the open source race keeps producing better ones. Every time that happens, everything that makes her her survives the swap: the memory, the rules it learned from my corrections, the preferences, the history.</p>
+<p>That ended up being the most important thing I learned this year. The weights are a part. The system is the product.</p>
+<h2 id="things-i-learned-the-hard-way">Things I learned the hard way</h2>
+<ol>
+<li>
+<p>The model is the cheap part. I wasted weeks thinking a better assistant meant a better model. The same weights went from mediocre to genuinely useful once I fixed the stuff around them: the context they see, the tools they can call, the error messages they read. Most of the real gains came from shaping the system, not from swapping in a newer model.</p>
+</li>
+<li>
+<p>Nothing is done until I check it myself. Almost every time I thought something was deployed and it was not, the cause was the same. I trusted a success message instead of looking at the running thing. Now checking the result is part of the task, not a step after it.</p>
+</li>
+<li>
+<p>Memory needs an editor, not a bigger database. Give an assistant a vector store and it becomes a hoarder. The hard part is deciding what deserves to persist. Durable facts, yes. Corrections and lessons, absolutely. The transcript of last Tuesday, no.</p>
+</li>
+<li>
+<p>Every repeated explanation is a missing rule. When I catch myself explaining the same thing twice, that explanation should become a standing rule that fires on its own the next time. My assistant keeps a ledger of these.</p>
+</li>
+<li>
+<p>Backup before you touch anything. I learned this one while rebuilding this blog, of all things. A full copy costs five minutes and saves the whole weekend.</p>
+</li>
+<li>
+<p>Small and reliable beats big and flaky. I retired more components than I kept. The ones that survived are the boring ones: a calendar sync, an email watcher, a weekly review.</p>
+</li>
+</ol>
+<h2 id="where-it-stands">Where it stands</h2>
+<p>A year in, Artemis reads my email, watches my calendar, keeps my notes, tracks my projects, and tells me what it notices. On hardware I own, running models I can inspect. This blog was rebuilt by her this morning, backups included.</p>
+<p>The surprising part is not the capability. It is the continuity.</p>
+    </div>
+  </div>
+</article>
+<section class="row more-writing">
+  <h2 class="rail">More writing</h2>
+  <div>
+<article class="card"><h3><a href="/posts/untitled-2/">Same Model, Different Environments<span class="dash"> - </span><span class="second">An experiment in AI agent autonomy, resourcefulness, and the role of the agent harness.</span></a></h3><p class="summary">I’ve been working for some time on a personal AI project called Artemis.</p><p class="meta"><time datetime="2026-12-22">December 22, 2026</time><span>17 min read</span></p></article>
+<article class="card"><h3><a href="/posts/untitled/">How hard should my AI think?</a></h3><p class="summary">My home AI assistant has a thinking budget problem, and it’s the interesting kind of problem to have.</p><p class="meta"><time datetime="2026-12-18">December 18, 2026</time><span>6 min read</span></p></article>
+<article class="card"><h3><a href="/posts/new-coordinates/">New coordinates</a></h3><p class="summary">A relaunch, and what this space is for.</p><p class="meta"><time datetime="2026-12-17">December 17, 2026</time><span>1 min read</span></p></article>
+  </div>
+</section>
+<script src="/assets/post.js" defer></script>
+
+</main>
+<footer class="site-footer">
+  <a href="https://github.com/elbanan" rel="me">GitHub</a>
+  <a href="https://orcid.org/0000-0002-9517-5764" rel="me">ORCID</a>
+  <a href="/atom.xml">RSS</a>
+</footer>
+</body>
+</html>

@@ -2,9 +2,16 @@
 <feed xmlns="http://www.w3.org/2005/Atom">
   <title>Mohamed Elbanan, MD, CIIP</title>
   <link href="https://elbanan.github.io"/>
-  <updated>2026-12-22T22:58:50Z</updated>
+  <updated>2026-12-24T18:37:43Z</updated>
   <id>https://elbanan.github.io/</id>
   <entry>
+  <title>Building Artemis: one year in</title>
+  <link href="https://elbanan.github.io/posts/building-artemis-one-year-in/"/>
+  <id>https://elbanan.github.io/posts/building-artemis-one-year-in/</id>
+  <updated>2026-12-22T12:00:00Z</updated>
+  <summary>In December 2025 I installed a coding agent on my machine. Like a lot of people, I just wanted help writing code faster.</summary>
+</entry>
+<entry>
   <title>Same Model, Different Environments - An experiment in AI agent autonomy, resourcefulness, and the role of the agent harness.</title>
   <link href="https://elbanan.github.io/posts/untitled-2/"/>
   <id>https://elbanan.github.io/posts/untitled-2/</id>
