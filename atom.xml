@@ -2,7 +2,7 @@
 <feed xmlns="http://www.w3.org/2005/Atom">
   <title>Mohamed Elbanan, MD, CIIP</title>
   <link href="https://elbanan.github.io"/>
-  <updated>2026-12-24T21:58:56Z</updated>
+  <updated>2026-12-24T21:59:05Z</updated>
   <id>https://elbanan.github.io/</id>
   <entry>
   <title>Same Model, Different Environments - An experiment in AI agent autonomy, resourcefulness, and the role of the agent harness.</title>
@@ -19,17 +19,17 @@
   <summary>My home AI assistant has a thinking budget problem, and it&#x27;s the interesting kind of problem to have.</summary>
 </entry>
 <entry>
-  <title>Building Artemis - one year in</title>
+  <title>Building Artemis: one year in</title>
   <link href="https://elbanan.github.io/posts/building-artemis-one-year-in/"/>
   <id>https://elbanan.github.io/posts/building-artemis-one-year-in/</id>
   <updated>2026-12-20T12:00:00Z</updated>
   <summary>In December 2025 I installed a coding agent on my machine. Like a lot of people, I just wanted help writing code faster.</summary>
 </entry>
 <entry>
-  <title>Building Artemis: one year in</title>
+  <title>Building Artemis - one year in</title>
   <link href="https://elbanan.github.io/posts/building-artemis-one-year-in/"/>
   <id>https://elbanan.github.io/posts/building-artemis-one-year-in/</id>
-  <updated>2026-12-20T12:00:00Z</updated>
+  <updated>2026-12-18T12:00:00Z</updated>
   <summary>In December 2025 I installed a coding agent on my machine. Like a lot of people, I just wanted help writing code faster.</summary>
 </entry>
 <entry>
